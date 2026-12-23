@@ -18,8 +18,8 @@
   if (m) m.setAttribute("content", t === "light" ? "#f5f6fc" : "#07080f");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=8">
-<script src="app.js?v=6" defer></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=7" defer></script>
 </head>
 <body data-audience="hobby">
 
@@ -1116,14 +1116,54 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       <li class="reveal" style="--i:3">Bundled engine — konyok ships inside the app, nothing else to install.</li>
       <li class="reveal" style="--i:4">Source available — code and issues live on <a href="https://github.com/oy-ai/koschei" rel="noopener">GitHub</a>.</li>
     </ul>
-    <h3 class="reveal why-h" style="--i:5">Why Koschei?</h3>
+    <div class="shots reveal" style="--i:5" role="region" aria-roledescription="carousel" aria-label="Koschei screenshots">
+      <div class="shots-track" id="shots-track" tabindex="0" aria-label="Screenshots, scroll sideways or use the arrow keys">
+        <figure class="shot" role="group" aria-roledescription="slide" aria-label="1 of 5">
+          <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/home-dark-1280.avif 1280w, screens/koschei/home-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/home-dark-1280.webp 1280w, screens/koschei/home-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/home-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei new session screen: the skyline-cli workspace and its sessions in the sidebar, and a message box with Local model selected."></picture>
+          <picture class="th-light"><source type="image/avif" srcset="screens/koschei/home-light-1280.avif 1280w, screens/koschei/home-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/home-light-1280.webp 1280w, screens/koschei/home-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/home-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei new session screen: the skyline-cli workspace and its sessions in the sidebar, and a message box with Local model selected."></picture>
+          <figcaption>Start a session in a workspace, with the local model already picked.</figcaption>
+        </figure>
+        <figure class="shot" role="group" aria-roledescription="slide" aria-label="2 of 5">
+          <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/session-dark-1280.avif 1280w, screens/koschei/session-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/session-dark-1280.webp 1280w, screens/koschei/session-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/session-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="A coding session in Koschei: the agent updates its to-do list, reads a file, edits code, writes a test, runs the test suite and sums up the change."></picture>
+          <picture class="th-light"><source type="image/avif" srcset="screens/koschei/session-light-1280.avif 1280w, screens/koschei/session-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/session-light-1280.webp 1280w, screens/koschei/session-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/session-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="A coding session in Koschei: the agent updates its to-do list, reads a file, edits code, writes a test, runs the test suite and sums up the change."></picture>
+          <figcaption>The agent plans, reads, edits, writes tests and runs them — every step stays visible.</figcaption>
+        </figure>
+        <figure class="shot" role="group" aria-roledescription="slide" aria-label="3 of 5">
+          <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/diff-dark-1280.avif 1280w, screens/koschei/diff-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/diff-dark-1280.webp 1280w, screens/koschei/diff-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/diff-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="An expanded edit in Koschei showing a TypeScript diff that adds a --json option to a command-line tool."></picture>
+          <picture class="th-light"><source type="image/avif" srcset="screens/koschei/diff-light-1280.avif 1280w, screens/koschei/diff-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/diff-light-1280.webp 1280w, screens/koschei/diff-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/diff-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="An expanded edit in Koschei showing a TypeScript diff that adds a --json option to a command-line tool."></picture>
+          <figcaption>Open any edit to see the exact diff.</figcaption>
+        </figure>
+        <figure class="shot" role="group" aria-roledescription="slide" aria-label="4 of 5">
+          <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/models-dark-1280.avif 1280w, screens/koschei/models-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/models-dark-1280.webp 1280w, screens/koschei/models-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/models-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="The model menu in Koschei listing two models served by konyok on this computer: Local model, and Local model (fast, no thinking)."></picture>
+          <picture class="th-light"><source type="image/avif" srcset="screens/koschei/models-light-1280.avif 1280w, screens/koschei/models-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/models-light-1280.webp 1280w, screens/koschei/models-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/models-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="The model menu in Koschei listing two models served by konyok on this computer: Local model, and Local model (fast, no thinking)."></picture>
+          <figcaption>Models come from konyok on your own computer.</figcaption>
+        </figure>
+        <figure class="shot" role="group" aria-roledescription="slide" aria-label="5 of 5">
+          <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/settings-dark-1280.avif 1280w, screens/koschei/settings-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/settings-dark-1280.webp 1280w, screens/koschei/settings-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/settings-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei settings: default permission mode, language, light, dark or system appearance, font size and the level of detail for tool calls."></picture>
+          <picture class="th-light"><source type="image/avif" srcset="screens/koschei/settings-light-1280.avif 1280w, screens/koschei/settings-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/settings-light-1280.webp 1280w, screens/koschei/settings-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/settings-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei settings: default permission mode, language, light, dark or system appearance, font size and the level of detail for tool calls."></picture>
+          <figcaption>Light, dark or system theme, permissions and how much detail tool calls show.</figcaption>
+        </figure>
+      </div>
+      <div class="shots-nav" hidden>
+        <button class="shots-btn" type="button" data-step="-1" aria-controls="shots-track" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="shots-dots">
+          <button type="button" aria-controls="shots-track" aria-label="Screenshot 1 of 5"></button>
+          <button type="button" aria-controls="shots-track" aria-label="Screenshot 2 of 5"></button>
+          <button type="button" aria-controls="shots-track" aria-label="Screenshot 3 of 5"></button>
+          <button type="button" aria-controls="shots-track" aria-label="Screenshot 4 of 5"></button>
+          <button type="button" aria-controls="shots-track" aria-label="Screenshot 5 of 5"></button>
+        </div>
+        <button class="shots-btn" type="button" data-step="1" aria-controls="shots-track" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <h3 class="reveal why-h" style="--i:6">Why Koschei?</h3>
     <div class="split why-split">
-      <div class="why-copy reveal" style="--i:6">
+      <div class="why-copy reveal" style="--i:7">
         <p>Koschei the Deathless hid his death: a needle in an egg, in a duck, in a hare, in a chest.</p>
         <p>Ours is built the same way. The app is the chest. Inside is the agent, inside the agent the <strong>konyok</strong> engine, inside the engine the kernels, and in the kernels the needle: the optimizations. They are both its speed and its weak spot, so each one is checked bit for bit against exact mode.</p>
         <p>And the chest never leaves your machine.</p>
       </div>
-      <div class="why-nest reveal" style="--i:7">
+      <div class="why-nest reveal" style="--i:8">
         <div class="nest-box n1"><span class="nest-tag">chest = app</span>
           <div class="nest-box n2"><span class="nest-tag">agent</span>
             <div class="nest-box n3"><span class="nest-tag">konyok engine</span>
@@ -1135,7 +1175,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
         </div>
       </div>
     </div>
-    <div class="koschei-cta reveal" style="--i:8">
+    <div class="koschei-cta reveal" style="--i:9">
       <a class="btn primary" id="koschei-dl" aria-disabled="true"><span class="dl-label">Coming soon</span></a>
       <a class="koschei-follow" href="https://github.com/oy-ai/koschei" rel="noopener">Follow on GitHub</a>
     </div>

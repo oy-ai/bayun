@@ -283,4 +283,46 @@
     }, { threshold: 0.5 });
     typeIO.observe(typeEl);
   }
+  /* ---------- koschei screenshots carousel (no autoplay) ---------- */
+  var shotsTrack = document.getElementById("shots-track");
+  if (shotsTrack) {
+    var shotsNav = $(".shots-nav");
+    var slides = $$(".shot", shotsTrack);
+    var dots = $$(".shots-dots button", shotsNav);
+    var stepBtns = $$(".shots-btn", shotsNav);
+    var current = 0;
+
+    function show(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      shotsTrack.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduced ? "auto" : "smooth" });
+    }
+    function sync() {
+      var pitch = slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : 1;
+      current = Math.max(0, Math.min(slides.length - 1, Math.round(shotsTrack.scrollLeft / (pitch || 1))));
+      dots.forEach(function (d, j) {
+        if (j === current) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      stepBtns[0].disabled = current === 0;
+      stepBtns[1].disabled = current === slides.length - 1;
+    }
+
+    stepBtns.forEach(function (b) {
+      b.addEventListener("click", function () { show(current + Number(b.getAttribute("data-step"))); });
+    });
+    dots.forEach(function (d, j) { d.addEventListener("click", function () { show(j); }); });
+    shotsTrack.addEventListener("keydown", function (e) {
+      var to = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      show(to);
+    });
+    var syncQueued = false;
+    shotsTrack.addEventListener("scroll", function () {
+      if (syncQueued) return;
+      syncQueued = true;
+      requestAnimationFrame(function () { syncQueued = false; sync(); });
+    }, { passive: true });
+    shotsNav.removeAttribute("hidden");
+    sync();
+  }
 })();
