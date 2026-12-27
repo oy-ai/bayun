@@ -18,7 +18,7 @@ const LANGS = [ // code, own name, og:locale, thousands separator, decimal mark
 const KEEP = new Set(['konyok', 'Koschei', 'FAQ', 'GitHub', 'Metal', 'CUDA', 'Vulkan', 'Norm', 'RoPE', 'KV cache', '2b', 'llama.cpp']);
 const INLINE = /^<\/?(a|strong|b|em|code|span)\b/;
 const META = /^<meta (?:name|property)="(?:description|(?:og|twitter):(?:title|description|image:alt))"/;
-const NUMBER = /(?<![\w.:\-–/]|Bonsai |Dory |Gemma |macOS |Apache-)\d+(?:,\d{3})*(?:\.\d+)?(?![\w%]|[.,]\d|-\w)/g;
+const NUMBER = /(?<![\w.:\-–/]|Bonsai |Dory |Gemma |macOS |Windows |glibc |Apache-)\d+(?:,\d{3})*(?:\.\d+)?(?![\w%]|[.,]\d|-\w)/g;
 const letters = s => /\p{L}/u.test(s.replace(/<[^>]*>/g, ''));
 const COVER = 'share/2x-llama-cpp.png', cover = l => l[0] === 'en' ? COVER : COVER.replace('.png', `-${l[0]}.png`);
 const hreflang = l => l[5] || l[0];

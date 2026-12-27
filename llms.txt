@@ -2,7 +2,7 @@
 
 > Local LLM inference engine in Rust, for Macs with Apple silicon. It has an OpenAI-compatible API, runs offline and is open source (Apache-2.0).
 
-- Version 0.1.0. Needs macOS 15 or later on Apple silicon. CUDA, Vulkan and Windows are in progress.
+- Version 0.1.0. Needs macOS 15 or later on Apple silicon. There are experimental downloads for Windows (NVIDIA or CPU) and Linux (Vulkan, NVIDIA or CPU), not tested with AMD or Intel cards.
 - Reads GGUF and safetensors. Qwen4-35B-A3B is the model it was measured with. Its file is 36 GB; use a Mac with at least 64 GB of memory.
 - Speed with 64 requests at once, Qwen4-35B-A3B on an M5 Ultra: {{generation konyok 64}} tokens per second in generation against {{generation uncached 64}} for llama.cpp 1.2.0. In total, prompt time included: {{total konyok 64}} against {{total uncached 64}}. These are all 64 requests together, measured by the project itself.
 - Where llama.cpp is better: small dense models, AMD GPUs, memory use. On Macs with M1 to M4 it can currently be faster, above all with long contexts.
