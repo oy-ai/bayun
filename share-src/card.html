@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Source of the 1200x630 link preview. Render with share-src/render.sh. Not published: pages.yml copies only share/. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>konyok share card</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; color: #f5f6ff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(560px 420px at 92% 12%, rgba(99,102,241,.50), transparent 70%),
+      radial-gradient(480px 330px at 78% 104%, rgba(45,212,191,.32), transparent 70%),
+      #07080f; }
+  .horse { position: absolute; right: 48px; top: 30px; width: 250px; }
+  .brand { position: absolute; left: 64px; top: 48px; font-size: 44px; font-weight: 700; letter-spacing: -.01em; display: flex; gap: 16px; align-items: center; }
+  .brand img { width: 64px; }
+  h1 { position: absolute; left: 60px; top: 130px; font-size: 114px; font-weight: 800; letter-spacing: -.035em; line-height: 1.02; white-space: pre-line; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #a5b4fc, #2dd4bf 60%, #e879f9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .fact { position: absolute; left: 64px; top: 472px; font-size: 38px; line-height: 1.35; font-weight: 600; color: #cdd2ee; white-space: pre-line; }
+  .number { position: absolute; left: 64px; top: 386px; font-size: 50px; font-weight: 700; letter-spacing: -.015em; white-space: nowrap; }
+</style>
+<body>
+<img class="horse" src="../logo.svg" alt="">
+<div class="brand"><img src="../logo.svg" alt="">konyok</div>
+<h1>More than <em>2x</em>
+as fast as llama.cpp.</h1>
+<p class="number">{{generation konyok 64}} tokens per second generated on one Mac</p>
+<p class="fact">Qwen4-35B-A3B · M5 Ultra · 64 requests at once
+llama.cpp 1.2.0 · prompt time not counted</p>
+<!--
+   The measure is generation only, 64 requests, 64 slots each: {{generation konyok 64}} for konyok against {{generation uncached 64}} for llama.cpp 1.2.0 at its best (own drafts,
+     prompt cache off). In total, prompt time included, it is {{total konyok 64}} against {{total uncached 64}}. Benchmarks on the page shows all four figures. -->
+<script>
+if (document.documentElement.lang !== 'en') { // the English one is set by hand
+  const lines = e => { const r = document.createRange(); r.selectNodeContents(e); const l = []; for (const b of r.getClientRects()) { const x = l.find(x => Math.abs(x.mid - (b.top + b.bottom) / 2) < 30); if (x) x.right = Math.max(x.right, b.right); else l.push({ mid: (b.top + b.bottom) / 2, right: b.right }); } return l; };
+  const h1 = document.querySelector('h1'), n = document.querySelector('.number'), f = document.querySelector('.fact');
+  h1.style.cssText = 'right:64px;white-space:normal;text-wrap:balance';
+  const shrink = (e, size, fits) => { do e.style.fontSize = size + 'px'; while (!fits(lines(e)) && --size > 24); };
+  shrink(h1, 114, l => l.length <= 2 && l[0].right < 890 && l.every(x => x.right <= 1136));
+  h1.style.top = 130 + (232 - h1.offsetHeight) / 2 + 'px';
+  shrink(n, 50, l => l.length === 1 && l[0].right <= 1136); f.style.whiteSpace = 'pre'; shrink(f, 38, l => l.every(x => x.right <= 1136));
+}
+</script>
+</body>
+</html>

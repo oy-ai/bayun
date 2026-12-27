@@ -3,10 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>konyok · Local LLM inference on Macs with Apple silicon</title>
-<meta name="description" content="Local LLM inference in Rust. Supported on Macs with Apple silicon; CUDA, Vulkan and Windows are in progress.">
+<title>konyok: local LLM inference engine for Macs, in Rust</title>
+<meta name="description" content="Run LLMs on a Mac with Apple silicon, offline. konyok is a local inference engine in Rust with an OpenAI-compatible API. We also show where it loses.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://oy-ai.dev/">
+<!-- build: alternates -->
+<!-- link previews: pictures come from share-src/. Apps cache them by address, so a new picture needs a new file name -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="konyok">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://oy-ai.dev/">
+<meta property="og:title" content="More than 2x as fast as llama.cpp">
+<meta property="og:description" content="Generation: {{generation konyok 64}} tokens per second against {{generation uncached 64}} for llama.cpp 1.2.0. In total, with prompt time: {{total konyok 64}} against {{total uncached 64}}. Qwen4-35B-A3B, 64 requests at once, on one M5 Ultra.">
+<meta property="og:image" content="https://oy-ai.dev/share/2x-llama-cpp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="konyok: More than 2x as fast as llama.cpp. {{generation konyok 64}} tokens per second generated on one Mac, prompt time not counted. Qwen4-35B-A3B, M5 Ultra, 64 requests at once, llama.cpp 1.2.0. In total, with prompt time: {{total konyok 64}} against {{total uncached 64}}. A line drawing of a little humpbacked horse.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="More than 2x as fast as llama.cpp">
+<meta name="twitter:description" content="Generation: {{generation konyok 64}} tokens per second against {{generation uncached 64}} for llama.cpp 1.2.0. In total, with prompt time: {{total konyok 64}} against {{total uncached 64}}. Qwen4-35B-A3B, 64 requests at once, on one M5 Ultra.">
+<meta name="twitter:image" content="https://oy-ai.dev/share/2x-llama-cpp.png">
+<meta name="twitter:image:alt" content="konyok: More than 2x as fast as llama.cpp. {{generation konyok 64}} tokens per second generated on one Mac, prompt time not counted. Qwen4-35B-A3B, M5 Ultra, 64 requests at once, llama.cpp 1.2.0. In total, with prompt time: {{total konyok 64}} against {{total uncached 64}}. A line drawing of a little humpbacked horse.">
 <meta name="theme-color" id="meta-theme" content="#07080f">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" sizes="32x32" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://oy-ai.dev/#website",
+   "name": "konyok",
+   "alternateName": "oy-ai.dev",
+   "url": "https://oy-ai.dev/",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://oy-ai.dev/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://oy-ai.dev/#org",
+   "name": "oy-ai",
+   "url": "https://oy-ai.dev/",
+   "sameAs": [
+    "https://github.com/oy-ai"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://oy-ai.dev/#konyok",
+   "name": "konyok",
+   "description": "Local LLM inference engine in Rust with an OpenAI-compatible API, for Macs with Apple silicon.",
+   "url": "https://oy-ai.dev/",
+   "image": "https://oy-ai.dev/share/2x-llama-cpp.png",
+   "programmingLanguage": "Rust",
+   "runtimePlatform": "macOS on Apple silicon",
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "creativeWorkStatus": "In development",
+   "targetProduct": {
+    "@id": "https://oy-ai.dev/#app"
+   },
+   "author": {
+    "@id": "https://oy-ai.dev/#org"
+   },
+   "codeRepository": "https://github.com/oy-ai/konyok"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://oy-ai.dev/#app",
+   "name": "konyok",
+   "description": "Local LLM inference engine in Rust with an OpenAI-compatible API, for Macs with Apple silicon.",
+   "url": "https://oy-ai.dev/",
+   "image": "https://oy-ai.dev/share/2x-llama-cpp.png",
+   "operatingSystem": "macOS",
+   "applicationCategory": "DeveloperApplication",
+   "softwareVersion": "0.1.0",
+   "softwareRequirements": "macOS 15 or later, Apple silicon",
+   "downloadUrl": "https://github.com/oy-ai/konyok/releases/latest/download/konyok-macos-arm64.tar.gz",
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://oy-ai.dev/#org"
+   },
+   "publisher": {
+    "@id": "https://oy-ai.dev/#org"
+   }
+  }
+ ]
+}
+</script>
 <script>
 /* theme: dark by default, the visitor's choice persists in localStorage */
 (function () {
@@ -18,8 +114,8 @@
   if (m) m.setAttribute("content", t === "light" ? "#f5f6fc" : "#07080f");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=10">
-<script src="app.js?v=9" defer></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script src="app.js?v=11" defer></script>
 </head>
 <body data-audience="hobby">
 
@@ -92,8 +188,9 @@
       <a href="#benchmarks">Benchmarks</a>
       <a href="#koschei">Koschei</a>
       <a href="#faq">FAQ</a>
-      <span class="soon">GitHub: soon</span>
+      <a href="https://github.com/oy-ai/konyok" rel="noopener">GitHub</a>
     </nav>
+    <!-- build: languages -->
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
       <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.4 8.4 0 0 1 9.8 3.6a8.4 8.4 0 1 0 10.6 10.6z"/></svg>
@@ -194,20 +291,24 @@
   <div class="wrap">
     <div class="hero-inner">
       <h1 id="hero-h">konyok</h1>
-      <p class="lead">Local LLM inference in Rust. Supported on Macs with Apple silicon. CUDA, Vulkan and Windows are in progress.</p>
-      <p class="release-note" id="source"><strong>The source release is coming soon.</strong> There are no ready-made binaries yet.</p>
-      <p class="muted">We have been building konyok since October 2026 as a side project: non-profit, just for fun.</p>
+      <p class="hook">More than <em>2x</em> as fast as llama.cpp.</p>
+      <p class="hook-number">{{generation konyok 64}} tokens per second generated on one Mac.</p>
+      <p class="hook-fact"><a href="#benchmarks">Qwen4-35B-A3B, M5 Ultra, 64 requests at once, llama.cpp 1.2.0, prompt time not counted.</a></p>
+      <p class="lead">A local LLM engine in Rust, for Macs with Apple silicon.</p>
       <div class="cta">
-        <a class="btn primary" href="#benchmarks" data-magnet>Benchmarks</a>
-        <a class="btn ghost" href="#faq">FAQ</a>
+        <a class="btn primary" href="https://github.com/oy-ai/konyok/releases/latest" rel="noopener" data-magnet>Download for Mac</a>
+        <a class="btn ghost" href="https://github.com/oy-ai/konyok" rel="noopener">GitHub</a>
       </div>
+      <p class="cta-note">For Macs with Apple silicon, macOS 15 or later; tested on macOS 27.2. Windows and Linux: in progress.</p>
+      <p class="cta-note">We have been building konyok since October 2026 as a side project: non-profit, just for fun.</p>
     </div>
   </div>
 </section>
 
 <!-- ================= AUDIENCE TABS ================= -->
-<section id="audience" aria-label="Audience">
+<section id="audience" aria-labelledby="audience-h">
   <div class="wrap">
+    <h2 id="audience-h" style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">What you can do with it</h2>
     <div class="tabbar" role="tablist" aria-label="Audience">
       <span class="tab-ind" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-hobby" aria-controls="panel-hobby" aria-selected="true">Just run it</button>
@@ -321,7 +422,7 @@
             <path d="M58 68 l5 5 10 -10" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M84 68 h14" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>No Python and no Docker. The source release builds with Rust and the Xcode command-line tools.</p>
+          <p>No Python, no Docker, nothing to compile.</p>
         </article>
       </div>
 
@@ -385,45 +486,46 @@
       </div>
 
       <div class="codeblock reveal">
-        <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
-        <pre><code>konyok pull hf:Qwen/Qwen3-0.6B-GGUF:Q8_0
-
-cat &gt; small.toml &lt;&lt;'EOF'
-[[model]]
-id = "qwen3-0.6b"
-path = "hf:Qwen/Qwen3-0.6B-GGUF:Q8_0"
-device = "metal:0"
-EOF
-konyok serve --config small.toml --bind 127.0.0.1:8080</code></pre>
+        <button class="copy" type="button" aria-label="Copy" data-copied="Copied"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
+        <pre><code>curl -fsSL https://oy-ai.dev/install.sh | sh
+~/.local/bin/konyok serve hf:Qwen/Qwen3-0.6B-GGUF:Q8_0</code></pre>
       </div>
-      <p class="code-cap">For when the source release is out: a small first model (0.6 GB), served on your Mac.</p>
+      <p class="code-cap">The script installs konyok into your home folder, without sudo. The second line downloads a small first model (0.6 GB) and serves it on <code>localhost:8080</code>.</p>
+      <details class="from-source reveal">
+        <summary>Build it from source</summary>
+        <p>You need Rust and the Xcode command-line tools.</p>
+        <div class="codeblock">
+          <button class="copy" type="button" aria-label="Copy" data-copied="Copied"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
+          <pre><code>git clone https://github.com/oy-ai/konyok &amp;&amp; cd konyok
+cargo build --release -p konyok --features metal-native
+./target/release/konyok serve hf:Qwen/Qwen3-0.6B-GGUF:Q8_0</code></pre>
+        </div>
+      </details>
     </div>
 
     <!-- ========== ENTHUSIAST ========== -->
     <div class="panel" id="panel-enthusiast" role="tabpanel" aria-labelledby="tab-enthusiast" tabindex="0" hidden>
       <div class="panel-main">
         <div class="reveal">
-          <p class="panel-sub">First numbers with many requests at once. They are preliminary, and we say what is missing.</p>
+          <p class="panel-sub">Measured on one Mac, next to llama.cpp. The figures are under <a href="#benchmarks">Benchmarks</a>.</p>
         </div>
         <div class="art reveal" style="--i:1">
           <svg viewBox="0 0 560 380" role="img" aria-labelledby="entT">
-            <title id="entT">A race track with the little horse; two speedometers above show 707 tokens per second with 32 requests at once and 911 with 64.</title>
+            <title id="entT">A race track with the little horse; two speedometers above, one for generation and one for reading the prompt.</title>
             <!-- speedometers -->
             <g>
               <circle cx="150" cy="84" r="44" fill="rgba(45,212,191,.07)" stroke="rgba(148,163,255,.35)" stroke-width="2"/>
               <path d="M118 108 A38 38 0 1 1 182 108" fill="none" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/>
               <path d="M150 84 L172 62" stroke="#2dd4bf" stroke-width="3.4" stroke-linecap="round"/>
               <circle cx="150" cy="84" r="4" fill="#2dd4bf"/>
-              <text x="150" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="#2dd4bf">707</text>
-              <text x="150" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.9)">tok/s · 32 requests</text>
+              <text x="150" y="154" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="rgba(148,163,185,.9)">generation</text>
             </g>
             <g>
               <circle cx="360" cy="84" r="44" fill="rgba(148,163,185,.05)" stroke="rgba(148,163,255,.3)" stroke-width="2"/>
               <path d="M328 108 A38 38 0 1 1 392 108" fill="none" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/>
               <path d="M360 84 L389 70" stroke="#2dd4bf" stroke-width="3.4" stroke-linecap="round"/>
               <circle cx="360" cy="84" r="4" fill="#2dd4bf"/>
-              <text x="360" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="#2dd4bf">911</text>
-              <text x="360" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.9)">tok/s · 64 requests</text>
+              <text x="360" y="154" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="rgba(148,163,185,.9)">reading the prompt</text>
             </g>
             <!-- track -->
             <path d="M16 330 C170 300 380 330 544 288" fill="none" stroke="rgba(148,163,255,.35)" stroke-width="2.4"/>
@@ -460,7 +562,7 @@ konyok serve --config small.toml --bind 127.0.0.1:8080</code></pre>
               <path d="M74 66 h36" stroke="rgba(148,163,255,.4)" stroke-width="2" stroke-linecap="round"/>
             </g>
           </g></svg></div>
-          <p>Qwen4-35B-A3B on an M5 Ultra: 707 tokens/s in total with 32 requests at once, 911 with 64. Prompt time is included.</p>
+          <p>Qwen4-35B-A3B on an M5 Ultra, measured with 1 to 64 requests at once.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -492,7 +594,7 @@ konyok serve --config small.toml --bind 127.0.0.1:8080</code></pre>
               <path class="sc-blink" style="animation-delay:.6s" d="M92 58 h14"/>
             </g>
           </g></svg></div>
-          <p>llama.cpp was not run in this test, so it does not say which engine is faster. A comparison is planned.</p>
+          <p>Many requests at once, with a prompt cache.</p>
         </article>
       </div>
 
@@ -553,7 +655,7 @@ konyok serve --config small.toml --bind 127.0.0.1:8080</code></pre>
       </div>
 
       <div class="codeblock reveal">
-        <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
+        <button class="copy" type="button" aria-label="Copy" data-copied="Copied"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
         <pre><code>konyok bench --model model.gguf --device metal:0 -p 512 -n 128 -r 3 --ubatch 512
 llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512 -n 128 -r 3</code></pre>
       </div>
@@ -697,7 +799,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       </div>
 
       <div class="codeblock reveal">
-        <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
+        <button class="copy" type="button" aria-label="Copy" data-copied="Copied"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
         <pre><code>konyok dump --device metal:0 \
   --model qwen3.6-35b-a3b-Q4_K_XL.gguf \
   --prompts prompts.jsonl \
@@ -859,7 +961,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       </div>
 
       <div class="codeblock reveal">
-        <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
+        <button class="copy" type="button" aria-label="Copy" data-copied="Copied"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
         <pre><code>curl http://localhost:8080/v1/chat/completions \
   -H 'Content-Type: application/json' \
   -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"hi"}]}'</code></pre>
@@ -995,17 +1097,67 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
 <section id="benchmarks" aria-labelledby="bench-h">
   <div class="wrap">
     <h2 id="bench-h" class="reveal">Benchmarks</h2>
-    <p class="reveal muted">Preliminary. Qwen4-35B-A3B, file UD-Q4_K_XL, on a Mac Studio M5 Ultra with 512 GB, 27 December 2026, fast mode (the default). All requests arrive together.</p>
+    <p class="reveal" style="max-width:70ch"><strong>64 requests at once: {{total konyok 64}} tokens per second in total, prompt time included.</strong> llama.cpp 1.2.0, with its own drafts and its prompt cache off, its best result in our tests: {{total uncached 64}}. Generation only, prompt time left out: {{generation konyok 64}} against {{generation uncached 64}}. Qwen4-35B-A3B on one Mac Studio M5 Ultra. Both servers were started with 64 slots; konyok’s default is at most 8.</p>
+    <p class="reveal muted" style="max-width:70ch">All tables: the same model, Qwen4-35B-A3B UD-Q4_K_XL, on the same machine with 512 GB, 27 December 2026. The tests with many requests and drafts on use the model file of 7 December. Everything else uses the one of 4 December, which differs only in the block for drafts. Every engine runs with its own default settings, except for what the column names. The best value of each row is bold. We measured all of this on our own machine, and nobody outside the project has repeated it yet.</p>
+
+    <!-- build: charts -->
+
+    <details class="exact" open>
+    <summary>Exact figures</summary>
+    <h3 class="bench-h3 reveal">Many requests at once: total</h3>
     <div class="table-wrap reveal">
-      <table style="min-width:0">
-        <thead><tr><th>Requests at once</th><th>Tokens per second in total, prompt time included</th></tr></thead>
-        <tbody>
-          <tr><td class="num">32</td><td class="num">707</td></tr>
-          <tr><td class="num">64</td><td class="num">911</td></tr>
-        </tbody>
+      <table class="versus">
+        <thead><tr><th scope="col">Requests at once</th><th scope="col">konyok, as shipped</th><th scope="col">konyok, mtp = false</th><th scope="col">llama.cpp 1.2.0, defaults</th><th scope="col">llama.cpp 1.2.0, with its own drafts</th></tr></thead>
+        <tbody><!-- build: rows total --></tbody>
       </table>
     </div>
-    <p class="tnote reveal">Each request has a one-line prompt and an answer of up to 256 tokens. Mean of two server starts; the rounds with 64 requests ranged from 854 to 964. This was a measuring build with extra probes, not a release build. The server had 64 slots; the default is at most 8. <strong>llama.cpp was not run in this test,</strong> so the table does not say which engine is faster with many requests. Nobody outside the project has repeated it.</p>
+    <p class="tnote reveal">Tokens per second of all requests together: all answer tokens divided by the whole time, prompt time included. Short prompts of about 70 tokens, answers of 256 tokens, 4,096 tokens of context per request, sent over HTTP together. Median of 2 to 3 server starts, except for llama.cpp with its own drafts at 1, 8 and 64 requests: those are single starts. Each number of requests ran twice in a row on every server. For konyok we show the second run, after the warm-up. For llama.cpp we show the faster of the two, because saving old answers to its prompt cache can slow the second one down. The server had 32 slots for 1 to 32 requests and 64 slots for 64. With 64 requests, its own drafts and its prompt cache off, llama.cpp reached {{total uncached 64}}. At 8 requests at once konyok with drafts is slightly slower in total than with <code>mtp = false</code>, the setting that turns them off. It makes only about 3 drafts per answer there, and more than 100 in every other row.</p>
+    <p class="tnote reveal">Right after a start konyok is slower: with 64 requests its first run reaches {{first-run konyok 64}} tokens per second instead of {{total konyok 64}}. With 32 requests as the very first thing a server gets, konyok reaches {{fresh-total konyok 32}} and llama.cpp {{fresh-total llama.cpp 32}}, and the first token takes {{fresh-wait konyok 32}} s with konyok and {{fresh-wait llama.cpp 32}} s with llama.cpp.</p>
+
+    <h3 class="bench-h3 reveal">Many requests at once: generation only</h3>
+    <div class="table-wrap reveal">
+      <table class="versus">
+        <thead><tr><th scope="col">Requests at once</th><th scope="col">konyok, as shipped</th><th scope="col">konyok, mtp = false</th><th scope="col">llama.cpp 1.2.0, defaults</th><th scope="col">llama.cpp 1.2.0, with its own drafts</th></tr></thead>
+        <tbody><!-- build: rows generation --></tbody>
+      </table>
+    </div>
+    <p class="tnote reveal">The same runs: answer tokens per second while all requests are generating at once. The clock starts when the last request gets its first token and stops when the first request is finished. Prompt time is left out. Both engines are measured the same way. Do not compare these figures with the totals above.</p>
+
+    <h3 class="bench-h3 reveal">Wait for the first token</h3>
+    <div class="table-wrap reveal">
+      <table class="versus">
+        <thead><tr><th scope="col">Requests at once</th><th scope="col">konyok, as shipped</th><th scope="col">konyok, mtp = false</th><th scope="col">llama.cpp 1.2.0, defaults</th><th scope="col">llama.cpp 1.2.0, with its own drafts</th></tr></thead>
+        <tbody><!-- build: rows wait --></tbody>
+      </table>
+    </div>
+    <p class="tnote reveal">The same runs: mean over the requests, after the warm-up for konyok. Lower is better.</p>
+
+    <h3 class="bench-h3 reveal">Memory</h3>
+    <div class="table-wrap reveal">
+      <table class="versus">
+        <thead><tr><th scope="col">Requests at once</th><th scope="col">konyok, as shipped</th><th scope="col">llama.cpp 1.2.0, defaults</th></tr></thead>
+        <tbody><!-- build: rows memory --></tbody>
+      </table>
+    </div>
+    <p class="tnote reveal">Peak while answering, with as many slots as requests: the process’s own memory, GPU allocations included, plus the pages of the mapped model file it uses. One run each. konyok needs more memory in both rows. It ran as shipped, with drafts on; llama.cpp ran with its defaults, without drafts.</p>
+
+    <h3 class="bench-h3 reveal">Accuracy</h3>
+    <div class="table-wrap reveal">
+      <table class="versus">
+        <thead><tr><th scope="col">Distance from full precision</th><th scope="col">konyok</th><th scope="col">llama.cpp</th></tr></thead>
+        <tbody><!-- build: rows accuracy --></tbody>
+      </table>
+    </div>
+    <p class="tnote reveal">Distance from the same file computed in full precision on the CPU, at 554 positions of six fixed texts (English, Russian, Chinese, code, JSON). Lower KL divergence is better; 0 and 100 % would be a perfect match. This tests reading a prompt, one text at a time, each engine with its default step size; it does not test many requests at once. The reference is llama.cpp’s CPU code with its rounding removed. The two engines are too close to call here. konyok has the lower mean and the lower largest divergence, llama.cpp picks the same best token slightly more often.</p>
+    <details class="faq-item reveal">
+      <summary>What does answering many requests at once change?</summary>
+      <div class="faq-body">
+        <p>An older test, 26 December 2026: konyok 42bdf5bf3 without drafts, and llama.cpp 0.9.0. With 32 requests at once, konyok’s fast mode picks the same best token as its own exact mode in 98.1 % of steps; a llama.cpp batch matches its own single-request run in 97.2 %. Mean KL is 0.0089 against 0.0158. The largest single step is 4.77 against 3.26: there llama.cpp is better. konyok’s distance starts lower but grows faster over the first 400 tokens: 1.76 times from the first hundred to the fourth, llama.cpp’s 1.34 times.</p>
+        <p>Each engine is compared with its own reference, so this is distance, not correctness. konyok’s fast mode starts from the prompt state of its exact mode, which probably favors konyok. Measured by hand; long prompts and tool calls were not part of it.</p>
+      </div>
+    </details>
+    <p class="tnote reveal">Builds: konyok 0.1.0, internal build 14ff085e46c7; llama.cpp 1.2.0, commit 7b923e60a. konyok’s figures for <code>mtp = false</code>, memory and accuracy come from earlier builds of the same day, before the last change to attention.</p>
+    </details>
   </div>
 </section>
 
@@ -1017,31 +1169,31 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
     <ul class="lose-list">
       <li class="reveal" style="--i:2">Local: with the local model, your chats and their history stay on your machine.</li>
       <li class="reveal" style="--i:3">Engine included: konyok will come inside the app.</li>
-      <li class="reveal" style="--i:4">Source code: coming soon.</li>
+      <li class="reveal" style="--i:4">Source code: will be on GitHub with the release.</li>
     </ul>
     <div class="shots reveal" style="--i:5" role="region" aria-roledescription="carousel" aria-label="Koschei screenshots">
       <div class="shots-track" id="shots-track" tabindex="0" aria-label="Screenshots, scroll sideways or use the arrow keys">
-        <figure class="shot" role="group" aria-roledescription="slide" aria-label="1 of 5">
+        <figure class="shot" aria-roledescription="slide" aria-label="1 of 5">
           <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/home-dark-1280.avif 1280w, screens/koschei/home-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/home-dark-1280.webp 1280w, screens/koschei/home-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/home-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei new session screen: the skyline-cli workspace and its sessions in the sidebar, and a message box with Local model selected."></picture>
           <picture class="th-light"><source type="image/avif" srcset="screens/koschei/home-light-1280.avif 1280w, screens/koschei/home-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/home-light-1280.webp 1280w, screens/koschei/home-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/home-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei new session screen: the skyline-cli workspace and its sessions in the sidebar, and a message box with Local model selected."></picture>
           <figcaption>Start a session in a workspace, with the local model already picked.</figcaption>
         </figure>
-        <figure class="shot" role="group" aria-roledescription="slide" aria-label="2 of 5">
+        <figure class="shot" aria-roledescription="slide" aria-label="2 of 5">
           <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/session-dark-1280.avif 1280w, screens/koschei/session-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/session-dark-1280.webp 1280w, screens/koschei/session-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/session-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="A coding session in Koschei: the agent updates its to-do list, reads a file, edits code, writes a test, runs the test suite and sums up the change."></picture>
           <picture class="th-light"><source type="image/avif" srcset="screens/koschei/session-light-1280.avif 1280w, screens/koschei/session-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/session-light-1280.webp 1280w, screens/koschei/session-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/session-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="A coding session in Koschei: the agent updates its to-do list, reads a file, edits code, writes a test, runs the test suite and sums up the change."></picture>
           <figcaption>The agent plans, reads, edits, writes tests and runs them — every step stays visible.</figcaption>
         </figure>
-        <figure class="shot" role="group" aria-roledescription="slide" aria-label="3 of 5">
+        <figure class="shot" aria-roledescription="slide" aria-label="3 of 5">
           <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/diff-dark-1280.avif 1280w, screens/koschei/diff-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/diff-dark-1280.webp 1280w, screens/koschei/diff-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/diff-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="An expanded edit in Koschei showing a TypeScript diff that adds a --json option to a command-line tool."></picture>
           <picture class="th-light"><source type="image/avif" srcset="screens/koschei/diff-light-1280.avif 1280w, screens/koschei/diff-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/diff-light-1280.webp 1280w, screens/koschei/diff-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/diff-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="An expanded edit in Koschei showing a TypeScript diff that adds a --json option to a command-line tool."></picture>
           <figcaption>Open any edit to see the exact diff.</figcaption>
         </figure>
-        <figure class="shot" role="group" aria-roledescription="slide" aria-label="4 of 5">
+        <figure class="shot" aria-roledescription="slide" aria-label="4 of 5">
           <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/models-dark-1280.avif 1280w, screens/koschei/models-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/models-dark-1280.webp 1280w, screens/koschei/models-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/models-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="The model menu in Koschei listing two models served by konyok on this computer: Local model, and Local model (fast, no thinking)."></picture>
           <picture class="th-light"><source type="image/avif" srcset="screens/koschei/models-light-1280.avif 1280w, screens/koschei/models-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/models-light-1280.webp 1280w, screens/koschei/models-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/models-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="The model menu in Koschei listing two models served by konyok on this computer: Local model, and Local model (fast, no thinking)."></picture>
           <figcaption>Models come from konyok on your own computer.</figcaption>
         </figure>
-        <figure class="shot" role="group" aria-roledescription="slide" aria-label="5 of 5">
+        <figure class="shot" aria-roledescription="slide" aria-label="5 of 5">
           <picture class="th-dark"><source type="image/avif" srcset="screens/koschei/settings-dark-1280.avif 1280w, screens/koschei/settings-dark-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/settings-dark-1280.webp 1280w, screens/koschei/settings-dark-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/settings-dark.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei settings: default permission mode, language, light, dark or system appearance, font size and the level of detail for tool calls."></picture>
           <picture class="th-light"><source type="image/avif" srcset="screens/koschei/settings-light-1280.avif 1280w, screens/koschei/settings-light-2560.avif 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><source type="image/webp" srcset="screens/koschei/settings-light-1280.webp 1280w, screens/koschei/settings-light-2560.webp 2560w" sizes="(max-width: 1200px) 92vw, 1100px"><img src="screens/koschei/settings-light.png" width="1280" height="800" loading="lazy" decoding="async" alt="Koschei settings: default permission mode, language, light, dark or system appearance, font size and the level of detail for tool calls."></picture>
           <figcaption>Light, dark or system theme, permissions and how much detail tool calls show.</figcaption>
@@ -1122,11 +1274,10 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
     <div>
       <h2 id="lose-h" class="reveal">Where we lose</h2>
       <ul class="lose-list">
-        <li class="reveal" style="--i:0">On Vulkan konyok is slower than llama.cpp.</li>
-        <li class="reveal" style="--i:1">On CUDA most of the models we tried last did not load with the default settings. llama.cpp ran them.</li>
-        <li class="reveal">On a Mac, the small dense model Qwen3-4B ran slower than in llama.cpp (early December).</li>
-          <li class="reveal">Windows: it builds, but it has not run on a real Windows GPU.</li>
-        <li class="reveal" style="--i:3">It is early. All numbers are from our own hardware.</li>
+        <li class="reveal" style="--i:0">On AMD GPUs llama.cpp is still faster, and on NVIDIA most of the models we tried do not load in konyok at all.</li>
+        <li class="reveal" style="--i:1">On a Mac, llama.cpp is also faster with small dense models.</li>
+        <li class="reveal" style="--i:2">Our figures come from an M5 Ultra. On Macs with M1 to M4 llama.cpp can currently be faster, above all with long contexts.</li>
+        <li class="reveal" style="--i:3">We use more memory.</li>
       </ul>
     </div>
   </div>
@@ -1179,9 +1330,9 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
             <li>Fused kernels: fewer GPU launches and fewer round trips through memory per token.</li>
             <li>Kernels for each weight format, including 2-bit formats.</li>
             <li>Tiled flash attention for prompt processing.</li>
-            <li>Drafts from a multi-token prediction head: experimental and off by default.</li>
+            <li>Drafts from a multi-token prediction head: on by default on Metal when the model file has one.</li>
           </ul>
-          <p>How this compares with llama.cpp we will show with new measurements of both engines.</p>
+          <p>How this compares with llama.cpp is in the <a href="#benchmarks">benchmarks</a>, also where konyok is behind.</p>
         </div>
       </details>
 
@@ -1208,7 +1359,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       <details class="faq-item reveal">
         <summary>Which hardware?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Supported today: Macs with Apple silicon, through Metal. We develop and measure on an M5 Ultra. CUDA, Vulkan and Windows are in progress.</p>
+          <p>Supported today: Macs with Apple silicon, through Metal. We develop and measure on an M5 Ultra. CUDA, Vulkan and Windows are in progress. On Windows it builds and runs: we checked it on a GTX 1660 Ti through Vulkan, so far only with a tiny test model.</p>
           <div class="faq-mini"><svg viewBox="0 0 300 90" aria-hidden="true" focusable="false"><g class="draw" fill="none" stroke="url(#gA)" stroke-width="2.2" stroke-linecap="round">
             <g color="#818cf8"><rect pathLength="1" x="20" y="22" width="46" height="46" rx="10"/><path pathLength="1" style="--td:.2s" d="M32 22 V12 M43 22 V12 M54 22 V12 M32 68 V78 M43 68 V78 M54 68 V78"/></g>
             <g color="#2dd4bf"><rect pathLength="1" style="--td:.35s" x="127" y="22" width="46" height="46" rx="10"/><path pathLength="1" style="--td:.55s" d="M139 22 V12 M150 22 V12 M161 22 V12 M139 68 V78 M150 68 V78 M161 68 V78"/></g>
@@ -1222,7 +1373,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
         <div class="faq-body">
           <p>On Metal:</p>
             <ul>
-              <li>Run with real weights shortly before the release: Qwen4-35B-A3B.</li>
+              <li>Run with real weights shortly before the release: Qwen4-35B-A3B. The file is 36 GB, so take a Mac with at least 64 GB of memory.</li>
               <li>Tested automatically on tiny made-up models only: Qwen3, the dense hybrids (Bonsai 2 among them), Qwen3.6, Gemma 4 and Dory 1.0.</li>
               <li>Experimental: DeepSeek-V4.1 and Hy4.</li>
               <li>Files: GGUF and safetensors.</li>
@@ -1233,7 +1384,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       <details class="faq-item reveal">
         <summary>Is the source available?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Not yet: the source release is coming soon, under Apache-2.0. There are no ready-made binaries.</p>
+          <p>Yes, on <a href="https://github.com/oy-ai/konyok" rel="noopener">GitHub</a>, under Apache-2.0. For Macs with Apple silicon there is also a ready-made build.</p>
         </div>
       </details>
 
@@ -1282,7 +1433,7 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       </svg>
     </div>
     <div class="foot-meta">
-      <span>konyok by oy-ai · Apache-2.0 · Releases: coming soon · <a href=".well-known/security.txt">security.txt</a></span>
+      <span>konyok by oy-ai · Apache-2.0 · <a href="https://github.com/oy-ai/konyok/releases" rel="noopener">Releases</a> · <a href=".well-known/security.txt">security.txt</a></span>
     </div>
   </div>
 </footer>

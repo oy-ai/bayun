@@ -1,0 +1,2182 @@
+{
+ "schema": 1,
+ "final": true,
+ "model": {
+  "name": "Qwen4-35B-A3B",
+  "quantization": "UD-Q4_K_XL",
+  "files": [
+   {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+   },
+   {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+   }
+  ],
+  "versions": [
+   {
+    "id": "2026-12-04",
+    "published": "2026-12-04",
+    "files": [
+     {
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+     },
+     {
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+     }
+    ]
+   },
+   {
+    "id": "2026-12-07",
+    "published": "2026-12-07",
+    "files": [
+     {
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6"
+     },
+     {
+      "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+     }
+    ]
+   }
+  ]
+ },
+ "machine": "Mac Studio M5 Ultra, 512 GB",
+ "context_per_request": 4096,
+ "answer_tokens": 256,
+ "prompt": "short chat prompts, about 70 tokens; no prompt served from cache on konyok, 13 template tokens on llama.cpp",
+ "meaning": {
+  "starts": "rounds = number of server starts behind a value. In llama.cpp's runs with its drafts and the file of 7 December one start is left out at 1 and at 8 requests, because another program used more than 3 processor cores at that time. konyok's default settings were measured with commit 14ff085e46c7, the 0.1.0 binary, konyok with mtp = false with the earlier commit 2312480e06a9; build says which one for each cell",
+  "model_file": "publishing date of the Qwen4 file the cell was measured with, see model.versions. Only the block for multi-token prediction in part 1 differs. model.files is the version downloaded today. Memory and accuracy were measured with the file of 4 December",
+  "decode_tok_s": "answer tokens per second while all requests are generating at once. The clock starts when the last request gets its first token and stops when the first request is finished. Prompt time is left out. Both engines are measured the same way",
+  "decode_sum_tok_s": "check value: each request's own speed after its first token, added up",
+  "largest_difference_of_the_two_percent": -11.24,
+  "headline": "konyok at 64 requests after the warm-up against the best result we got from llama.cpp at 64 requests, total speed, 64 slots each",
+  "total_tok_s": "all answer tokens divided by the whole time, prompt time included",
+  "median, low, high": "over the rounds; one round is one server start",
+  "warm_up": "both engines run every number of requests twice in a row, with other prompts. For konyok the second run counts. For llama.cpp the faster of the two counts, because saving old answers to its prompt cache can slow the second one down",
+  "wave_rule": "every count runs twice in a row on each server, with other prompts. For konyok the second run counts, after the warm-up. For llama.cpp the faster of the two runs counts, because its prompt cache can slow the second one down",
+  "first_wave": "the first of the two runs; at 1 and 64 requests it is the first after the server start, at 8, 16 and 32 smaller waves ran before it",
+  "order": "1, 8, 16 and 32 requests run in this rising order on one server with 32 slots, 64 requests on a server of their own with 64 slots. Both engines get the same order",
+  "drafts": "drafts per answer and percent accepted in the wave used, one value per server start, from the server's own log. 0 means the engine made none, null means drafts were turned off",
+  "first_after_start": "a fresh server whose very first wave is 32 requests, no warm-up; one start per engine",
+  "status": "ok, pending, or disturbed (then note says why; do not print the value)",
+  "memory": "one run; peak = own memory plus the resident pages of the mapped model file"
+ },
+ "series": [
+  {
+   "id": "konyok",
+   "engine": "konyok",
+   "label": "konyok, as shipped",
+   "settings": "engine defaults, multi-token prediction on; ubatch 4096, fast numerics, prompt cache on"
+  },
+  {
+   "id": "konyok-no-mtp",
+   "engine": "konyok",
+   "label": "konyok, mtp = false",
+   "settings": "engine defaults, multi-token prediction off; ubatch 4096, fast numerics, prompt cache on"
+  },
+  {
+   "id": "llama.cpp",
+   "engine": "llama.cpp",
+   "label": "llama.cpp 1.2.0, defaults",
+   "settings": "engine defaults, no drafts; -b 2048 -ub 512, prompt cache 8192 MiB, KV cache f16"
+  },
+  {
+   "id": "llama.cpp-mtp",
+   "engine": "llama.cpp",
+   "label": "llama.cpp 1.2.0, with its own drafts",
+   "settings": "engine defaults plus --spec-type draft-mtp --spec-draft-n-max 1; -b 2048 -ub 512, prompt cache 8192 MiB, KV cache f16"
+  }
+ ],
+ "many_requests": [
+  {
+   "series": "konyok",
+   "requests": 1,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 172.215,
+    "low": 171.71,
+    "high": 172.72
+   },
+   "decode_tok_s": {
+    "median": 179.505,
+    "low": 179.0,
+    "high": 180.01
+   },
+   "decode_sum_tok_s": {
+    "median": 179.53,
+    "low": 179.03,
+    "high": 180.03
+   },
+   "first_token_s": {
+    "median": 0.0665,
+    "low": 0.066,
+    "high": 0.067
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T17:01:31Z",
+    "2026-12-27T17:03:38Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 147.63,
+     "low": 140.86,
+     "high": 154.4
+    },
+    "decode_tok_s": {
+     "median": 152.875,
+     "low": 145.57,
+     "high": 160.18
+    },
+    "decode_sum_tok_s": {
+     "median": 152.895,
+     "low": 145.59,
+     "high": 160.2
+    },
+    "first_token_s": {
+     "median": 0.066,
+     "low": 0.066,
+     "high": 0.066
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 172.215,
+     "low": 171.71,
+     "high": 172.72
+    },
+    "decode_tok_s": {
+     "median": 179.505,
+     "low": 179.0,
+     "high": 180.01
+    },
+    "decode_sum_tok_s": {
+     "median": 179.53,
+     "low": 179.03,
+     "high": 180.03
+    },
+    "first_token_s": {
+     "median": 0.0665,
+     "low": 0.066,
+     "high": 0.067
+    }
+   },
+   "tokens_per_step": 1.797,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     137.0,
+     138.0
+    ],
+    "accepted_percent": [
+     79.6,
+     78.3
+    ]
+   }
+  },
+  {
+   "series": "konyok",
+   "requests": 8,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 421.51,
+    "low": 420.95,
+    "high": 422.07
+   },
+   "decode_tok_s": {
+    "median": 466.06,
+    "low": 465.01,
+    "high": 467.11
+   },
+   "decode_sum_tok_s": {
+    "median": 451.99,
+    "low": 450.57,
+    "high": 453.41
+   },
+   "first_token_s": {
+    "median": 0.2975,
+    "low": 0.296,
+    "high": 0.299
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T17:01:31Z",
+    "2026-12-27T17:03:38Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 324.12,
+     "low": 321.41,
+     "high": 326.83
+    },
+    "decode_tok_s": {
+     "median": 399.64,
+     "low": 398.95,
+     "high": 400.33
+    },
+    "decode_sum_tok_s": {
+     "median": 369.99,
+     "low": 368.39,
+     "high": 371.59
+    },
+    "first_token_s": {
+     "median": 0.7375,
+     "low": 0.709,
+     "high": 0.766
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 421.51,
+     "low": 420.95,
+     "high": 422.07
+    },
+    "decode_tok_s": {
+     "median": 466.06,
+     "low": 465.01,
+     "high": 467.11
+    },
+    "decode_sum_tok_s": {
+     "median": 451.99,
+     "low": 450.57,
+     "high": 453.41
+    },
+    "first_token_s": {
+     "median": 0.2975,
+     "low": 0.296,
+     "high": 0.299
+    }
+   },
+   "tokens_per_step": 7.832,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     2.6,
+     2.6
+    ],
+    "accepted_percent": [
+     81.0,
+     61.9
+    ]
+   }
+  },
+  {
+   "series": "konyok",
+   "requests": 16,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 582.76,
+    "low": 581.46,
+    "high": 584.06
+   },
+   "decode_tok_s": {
+    "median": 691.49,
+    "low": 689.95,
+    "high": 693.03
+   },
+   "decode_sum_tok_s": {
+    "median": 661.855,
+    "low": 661.78,
+    "high": 661.93
+   },
+   "first_token_s": {
+    "median": 0.606,
+    "low": 0.602,
+    "high": 0.61
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T17:01:31Z",
+    "2026-12-27T17:03:38Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 506.165,
+     "low": 498.08,
+     "high": 514.25
+    },
+    "decode_tok_s": {
+     "median": 575.815,
+     "low": 562.55,
+     "high": 589.08
+    },
+    "decode_sum_tok_s": {
+     "median": 560.69,
+     "low": 549.36,
+     "high": 572.02
+    },
+    "first_token_s": {
+     "median": 0.5795,
+     "low": 0.579,
+     "high": 0.58
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 582.76,
+     "low": 581.46,
+     "high": 584.06
+    },
+    "decode_tok_s": {
+     "median": 691.49,
+     "low": 689.95,
+     "high": 693.03
+    },
+    "decode_sum_tok_s": {
+     "median": 661.855,
+     "low": 661.78,
+     "high": 661.93
+    },
+    "first_token_s": {
+     "median": 0.606,
+     "low": 0.602,
+     "high": 0.61
+    }
+   },
+   "tokens_per_step": 22.883,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     117.7,
+     119.4
+    ],
+    "accepted_percent": [
+     83.9,
+     83.1
+    ]
+   }
+  },
+  {
+   "series": "konyok",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 839.955,
+    "low": 818.03,
+    "high": 861.88
+   },
+   "decode_tok_s": {
+    "median": 1121.15,
+    "low": 1089.5,
+    "high": 1152.8
+   },
+   "decode_sum_tok_s": {
+    "median": 1011.72,
+    "low": 988.16,
+    "high": 1035.28
+   },
+   "first_token_s": {
+    "median": 1.22,
+    "low": 1.22,
+    "high": 1.22
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T17:01:31Z",
+    "2026-12-27T17:03:38Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 723.365,
+     "low": 718.63,
+     "high": 728.1
+    },
+    "decode_tok_s": {
+     "median": 892.505,
+     "low": 884.08,
+     "high": 900.93
+    },
+    "decode_sum_tok_s": {
+     "median": 845.875,
+     "low": 838.91,
+     "high": 852.84
+    },
+    "first_token_s": {
+     "median": 1.2385,
+     "low": 1.23,
+     "high": 1.247
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 839.955,
+     "low": 818.03,
+     "high": 861.88
+    },
+    "decode_tok_s": {
+     "median": 1121.15,
+     "low": 1089.5,
+     "high": 1152.8
+    },
+    "decode_sum_tok_s": {
+     "median": 1011.72,
+     "low": 988.16,
+     "high": 1035.28
+    },
+    "first_token_s": {
+     "median": 1.22,
+     "low": 1.22,
+     "high": 1.22
+    }
+   },
+   "tokens_per_step": 42.792,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     127.7,
+     124.0
+    ],
+    "accepted_percent": [
+     79.9,
+     79.4
+    ]
+   }
+  },
+  {
+   "series": "konyok",
+   "requests": 64,
+   "slots": 64,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 1036.105,
+    "low": 1032.48,
+    "high": 1039.73
+   },
+   "decode_tok_s": {
+    "median": 1535.34,
+    "low": 1533.9,
+    "high": 1536.78
+   },
+   "decode_sum_tok_s": {
+    "median": 1363.52,
+    "low": 1361.45,
+    "high": 1365.59
+   },
+   "first_token_s": {
+    "median": 2.7895,
+    "low": 2.785,
+    "high": 2.794
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T16:47:02Z",
+    "2026-12-27T16:49:15Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 813.89,
+     "low": 811.52,
+     "high": 816.26
+    },
+    "decode_tok_s": {
+     "median": 1515.985,
+     "low": 1515.5,
+     "high": 1516.47
+    },
+    "decode_sum_tok_s": {
+     "median": 1228.665,
+     "low": 1226.68,
+     "high": 1230.65
+    },
+    "first_token_s": {
+     "median": 5.372,
+     "low": 5.365,
+     "high": 5.379
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 1036.105,
+     "low": 1032.48,
+     "high": 1039.73
+    },
+    "decode_tok_s": {
+     "median": 1535.34,
+     "low": 1533.9,
+     "high": 1536.78
+    },
+    "decode_sum_tok_s": {
+     "median": 1363.52,
+     "low": 1361.45,
+     "high": 1365.59
+    },
+    "first_token_s": {
+     "median": 2.7895,
+     "low": 2.785,
+     "high": 2.794
+    }
+   },
+   "tokens_per_step": 71.705,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": {
+    "starts": 1,
+    "per_answer": [
+     104.5
+    ],
+    "accepted_percent": [
+     83.7
+    ]
+   }
+  },
+  {
+   "series": "konyok-no-mtp",
+   "requests": 1,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 131.325,
+    "low": 131.29,
+    "high": 131.36
+   },
+   "decode_tok_s": {
+    "median": 135.02,
+    "low": 134.86,
+    "high": 135.18
+   },
+   "decode_sum_tok_s": {
+    "median": 135.04,
+    "low": 134.88,
+    "high": 135.2
+   },
+   "first_token_s": {
+    "median": 0.061,
+    "low": 0.058,
+    "high": 0.064
+   },
+   "build": "konyok 0.1.0, commit 2312480e06a9",
+   "binary_sha256": "a6b0f93ee2d6db7551383d8b499503c281af3c185461e58bdb5aea84971f71bc",
+   "dates": [
+    "2026-12-27T12:31:15Z",
+    "2026-12-27T12:34:39Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 131.09,
+     "low": 130.33,
+     "high": 131.85
+    },
+    "decode_tok_s": {
+     "median": 135.005,
+     "low": 134.18,
+     "high": 135.83
+    },
+    "decode_sum_tok_s": {
+     "median": 135.03,
+     "low": 134.2,
+     "high": 135.86
+    },
+    "first_token_s": {
+     "median": 0.0645,
+     "low": 0.064,
+     "high": 0.065
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 131.325,
+     "low": 131.29,
+     "high": 131.36
+    },
+    "decode_tok_s": {
+     "median": 135.02,
+     "low": 134.86,
+     "high": 135.18
+    },
+    "decode_sum_tok_s": {
+     "median": 135.04,
+     "low": 134.88,
+     "high": 135.2
+    },
+    "first_token_s": {
+     "median": 0.061,
+     "low": 0.058,
+     "high": 0.064
+    }
+   },
+   "tokens_per_step": 0.996,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": null
+  },
+  {
+   "series": "konyok-no-mtp",
+   "requests": 8,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 433.065,
+    "low": 432.85,
+    "high": 433.28
+   },
+   "decode_tok_s": {
+    "median": 475.54,
+    "low": 475.32,
+    "high": 475.76
+   },
+   "decode_sum_tok_s": {
+    "median": 461.96,
+    "low": 461.71,
+    "high": 462.21
+   },
+   "first_token_s": {
+    "median": 0.269,
+    "low": 0.269,
+    "high": 0.269
+   },
+   "build": "konyok 0.1.0, commit 2312480e06a9",
+   "binary_sha256": "a6b0f93ee2d6db7551383d8b499503c281af3c185461e58bdb5aea84971f71bc",
+   "dates": [
+    "2026-12-27T12:31:15Z",
+    "2026-12-27T12:34:39Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 365.79,
+     "low": 362.05,
+     "high": 369.53
+    },
+    "decode_tok_s": {
+     "median": 464.43,
+     "low": 463.31,
+     "high": 465.55
+    },
+    "decode_sum_tok_s": {
+     "median": 421.725,
+     "low": 419.52,
+     "high": 423.93
+    },
+    "first_token_s": {
+     "median": 0.6935,
+     "low": 0.663,
+     "high": 0.724
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 433.065,
+     "low": 432.85,
+     "high": 433.28
+    },
+    "decode_tok_s": {
+     "median": 475.54,
+     "low": 475.32,
+     "high": 475.76
+    },
+    "decode_sum_tok_s": {
+     "median": 461.96,
+     "low": 461.71,
+     "high": 462.21
+    },
+    "first_token_s": {
+     "median": 0.269,
+     "low": 0.269,
+     "high": 0.269
+    }
+   },
+   "tokens_per_step": 7.758,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": null
+  },
+  {
+   "series": "konyok-no-mtp",
+   "requests": 16,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 497.195,
+    "low": 496.52,
+    "high": 497.87
+   },
+   "decode_tok_s": {
+    "median": 557.015,
+    "low": 556.06,
+    "high": 557.97
+   },
+   "decode_sum_tok_s": {
+    "median": 540.37,
+    "low": 539.68,
+    "high": 541.06
+   },
+   "first_token_s": {
+    "median": 0.5645,
+    "low": 0.564,
+    "high": 0.565
+   },
+   "build": "konyok 0.1.0, commit 2312480e06a9",
+   "binary_sha256": "a6b0f93ee2d6db7551383d8b499503c281af3c185461e58bdb5aea84971f71bc",
+   "dates": [
+    "2026-12-27T12:31:15Z",
+    "2026-12-27T12:34:39Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 470.88,
+     "low": 467.91,
+     "high": 473.85
+    },
+    "decode_tok_s": {
+     "median": 530.12,
+     "low": 526.41,
+     "high": 533.83
+    },
+    "decode_sum_tok_s": {
+     "median": 510.99,
+     "low": 507.55,
+     "high": 514.43
+    },
+    "first_token_s": {
+     "median": 0.587,
+     "low": 0.586,
+     "high": 0.588
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 497.195,
+     "low": 496.52,
+     "high": 497.87
+    },
+    "decode_tok_s": {
+     "median": 557.015,
+     "low": 556.06,
+     "high": 557.97
+    },
+    "decode_sum_tok_s": {
+     "median": 540.37,
+     "low": 539.68,
+     "high": 541.06
+    },
+    "first_token_s": {
+     "median": 0.5645,
+     "low": 0.564,
+     "high": 0.565
+    }
+   },
+   "tokens_per_step": 15.059,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": null
+  },
+  {
+   "series": "konyok-no-mtp",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 694.495,
+    "low": 688.56,
+    "high": 700.43
+   },
+   "decode_tok_s": {
+    "median": 840.3,
+    "low": 833.44,
+    "high": 847.16
+   },
+   "decode_sum_tok_s": {
+    "median": 795.09,
+    "low": 788.37,
+    "high": 801.81
+   },
+   "first_token_s": {
+    "median": 1.1535,
+    "low": 1.144,
+    "high": 1.163
+   },
+   "build": "konyok 0.1.0, commit 2312480e06a9",
+   "binary_sha256": "a6b0f93ee2d6db7551383d8b499503c281af3c185461e58bdb5aea84971f71bc",
+   "dates": [
+    "2026-12-27T12:31:15Z",
+    "2026-12-27T12:34:39Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 657.455,
+     "low": 654.02,
+     "high": 660.89
+    },
+    "decode_tok_s": {
+     "median": 835.055,
+     "low": 827.8,
+     "high": 842.31
+    },
+    "decode_sum_tok_s": {
+     "median": 760.445,
+     "low": 755.82,
+     "high": 765.07
+    },
+    "first_token_s": {
+     "median": 1.3265,
+     "low": 1.324,
+     "high": 1.329
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 694.495,
+     "low": 688.56,
+     "high": 700.43
+    },
+    "decode_tok_s": {
+     "median": 840.3,
+     "low": 833.44,
+     "high": 847.16
+    },
+    "decode_sum_tok_s": {
+     "median": 795.09,
+     "low": 788.37,
+     "high": 801.81
+    },
+    "first_token_s": {
+     "median": 1.1535,
+     "low": 1.144,
+     "high": 1.163
+    }
+   },
+   "tokens_per_step": 28.444,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": null
+  },
+  {
+   "series": "konyok-no-mtp",
+   "requests": 64,
+   "slots": 64,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 953.205,
+    "low": 950.64,
+    "high": 955.77
+   },
+   "decode_tok_s": {
+    "median": 1313.065,
+    "low": 1308.47,
+    "high": 1317.66
+   },
+   "decode_sum_tok_s": {
+    "median": 1210.375,
+    "low": 1206.71,
+    "high": 1214.04
+   },
+   "first_token_s": {
+    "median": 2.6555,
+    "low": 2.652,
+    "high": 2.659
+   },
+   "build": "konyok 0.1.0, commit 2312480e06a9",
+   "binary_sha256": "a6b0f93ee2d6db7551383d8b499503c281af3c185461e58bdb5aea84971f71bc",
+   "dates": [
+    "2026-12-27T12:32:37Z",
+    "2026-12-27T12:33:38Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 798.115,
+     "low": 797.89,
+     "high": 798.34
+    },
+    "decode_tok_s": {
+     "median": 1303.505,
+     "low": 1303.04,
+     "high": 1303.97
+    },
+    "decode_sum_tok_s": {
+     "median": 1124.095,
+     "low": 1123.52,
+     "high": 1124.67
+    },
+    "first_token_s": {
+     "median": 4.7485,
+     "low": 4.735,
+     "high": 4.762
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 953.205,
+     "low": 950.64,
+     "high": 955.77
+    },
+    "decode_tok_s": {
+     "median": 1313.065,
+     "low": 1308.47,
+     "high": 1317.66
+    },
+    "decode_sum_tok_s": {
+     "median": 1210.375,
+     "low": 1206.71,
+     "high": 1214.04
+    },
+    "first_token_s": {
+     "median": 2.6555,
+     "low": 2.652,
+     "high": 2.659
+    }
+   },
+   "tokens_per_step": 51.2,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 0,
+   "drafts": null
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 1,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 3,
+   "total_tok_s": {
+    "median": 92.74,
+    "low": 92.29,
+    "high": 93.13
+   },
+   "decode_tok_s": {
+    "median": 96.72,
+    "low": 96.31,
+    "high": 97.11
+   },
+   "decode_sum_tok_s": {
+    "median": 96.72,
+    "low": 96.31,
+    "high": 97.11
+   },
+   "first_token_s": {
+    "median": 0.124,
+    "low": 0.123,
+    "high": 0.126
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:23:32Z",
+    "2026-12-27T12:25:19Z",
+    "2026-12-27T12:29:33Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 92.12,
+     "low": 91.74,
+     "high": 92.21
+    },
+    "decode_tok_s": {
+     "median": 96.16,
+     "low": 95.74,
+     "high": 96.35
+    },
+    "decode_sum_tok_s": {
+     "median": 96.16,
+     "low": 95.74,
+     "high": 96.35
+    },
+    "first_token_s": {
+     "median": 0.127,
+     "low": 0.127,
+     "high": 0.13
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 92.74,
+     "low": 92.29,
+     "high": 93.13
+    },
+    "decode_tok_s": {
+     "median": 96.72,
+     "low": 96.31,
+     "high": 97.11
+    },
+    "decode_sum_tok_s": {
+     "median": 96.72,
+     "low": 96.31,
+     "high": 97.11
+    },
+    "first_token_s": {
+     "median": 0.124,
+     "low": 0.123,
+     "high": 0.126
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 3,
+    "per_answer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accepted_percent": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 8,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 3,
+   "total_tok_s": {
+    "median": 368.54,
+    "low": 366.05,
+    "high": 373.04
+   },
+   "decode_tok_s": {
+    "median": 395.91,
+    "low": 393.61,
+    "high": 397.25
+   },
+   "decode_sum_tok_s": {
+    "median": 397.21,
+    "low": 394.89,
+    "high": 398.56
+   },
+   "first_token_s": {
+    "median": 0.416,
+    "low": 0.366,
+    "high": 0.425
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:23:32Z",
+    "2026-12-27T12:25:19Z",
+    "2026-12-27T12:29:33Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 341.77,
+     "low": 337.46,
+     "high": 347.92
+    },
+    "decode_tok_s": {
+     "median": 390.3,
+     "low": 384.92,
+     "high": 396.26
+    },
+    "decode_sum_tok_s": {
+     "median": 388.4,
+     "low": 383.12,
+     "high": 394.27
+    },
+    "first_token_s": {
+     "median": 0.721,
+     "low": 0.692,
+     "high": 0.724
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 368.54,
+     "low": 366.05,
+     "high": 373.04
+    },
+    "decode_tok_s": {
+     "median": 395.91,
+     "low": 393.61,
+     "high": 397.25
+    },
+    "decode_sum_tok_s": {
+     "median": 397.21,
+     "low": 394.89,
+     "high": 398.56
+    },
+    "first_token_s": {
+     "median": 0.416,
+     "low": 0.366,
+     "high": 0.425
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 3,
+    "per_answer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accepted_percent": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 16,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 3,
+   "total_tok_s": {
+    "median": 482.01,
+    "low": 468.89,
+    "high": 486.8
+   },
+   "decode_tok_s": {
+    "median": 523.29,
+    "low": 508.45,
+    "high": 525.98
+   },
+   "decode_sum_tok_s": {
+    "median": 525.21,
+    "low": 510.14,
+    "high": 527.77
+   },
+   "first_token_s": {
+    "median": 0.718,
+    "low": 0.672,
+    "high": 0.724
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:23:32Z",
+    "2026-12-27T12:25:19Z",
+    "2026-12-27T12:29:33Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 473.6,
+     "low": 457.21,
+     "high": 475.73
+    },
+    "decode_tok_s": {
+     "median": 520.78,
+     "low": 502.05,
+     "high": 521.92
+    },
+    "decode_sum_tok_s": {
+     "median": 519.51,
+     "low": 500.81,
+     "high": 520.57
+    },
+    "first_token_s": {
+     "median": 0.772,
+     "low": 0.749,
+     "high": 0.787
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 482.01,
+     "low": 468.89,
+     "high": 486.8
+    },
+    "decode_tok_s": {
+     "median": 523.29,
+     "low": 508.45,
+     "high": 525.98
+    },
+    "decode_sum_tok_s": {
+     "median": 525.21,
+     "low": 510.14,
+     "high": 527.77
+    },
+    "first_token_s": {
+     "median": 0.718,
+     "low": 0.672,
+     "high": 0.724
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 3,
+    "per_answer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accepted_percent": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 3,
+   "total_tok_s": {
+    "median": 312.51,
+    "low": 309.17,
+    "high": 313.8
+   },
+   "decode_tok_s": {
+    "median": 328.18,
+    "low": 325.84,
+    "high": 330.01
+   },
+   "decode_sum_tok_s": {
+    "median": 328.89,
+    "low": 326.25,
+    "high": 330.76
+   },
+   "first_token_s": {
+    "median": 1.394,
+    "low": 1.359,
+    "high": 1.439
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:23:32Z",
+    "2026-12-27T12:25:19Z",
+    "2026-12-27T12:29:33Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "first",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 312.51,
+     "low": 309.17,
+     "high": 313.8
+    },
+    "decode_tok_s": {
+     "median": 328.18,
+     "low": 325.84,
+     "high": 330.01
+    },
+    "decode_sum_tok_s": {
+     "median": 328.89,
+     "low": 326.25,
+     "high": 330.76
+    },
+    "first_token_s": {
+     "median": 1.394,
+     "low": 1.359,
+     "high": 1.439
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 311.8,
+     "low": 309.63,
+     "high": 312.48
+    },
+    "decode_tok_s": {
+     "median": 328.36,
+     "low": 327.48,
+     "high": 328.73
+    },
+    "decode_sum_tok_s": {
+     "median": 329.56,
+     "low": 328.65,
+     "high": 329.91
+    },
+    "first_token_s": {
+     "median": 1.515,
+     "low": 1.43,
+     "high": 1.602
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 3,
+    "per_answer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accepted_percent": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 64,
+   "slots": 64,
+   "status": "ok",
+   "note": null,
+   "rounds": 3,
+   "total_tok_s": {
+    "median": 455.02,
+    "low": 446.6,
+    "high": 457.92
+   },
+   "decode_tok_s": {
+    "median": 500.55,
+    "low": 493.58,
+    "high": 501.17
+   },
+   "decode_sum_tok_s": {
+    "median": 499.35,
+    "low": 490.92,
+    "high": 500.23
+   },
+   "first_token_s": {
+    "median": 3.193,
+    "low": 3.028,
+    "high": 3.284
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:08:16Z",
+    "2026-12-27T12:09:52Z",
+    "2026-12-27T12:13:26Z"
+   ],
+   "model_file": "2026-12-04",
+   "wave_used": "first",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 455.02,
+     "low": 446.6,
+     "high": 457.92
+    },
+    "decode_tok_s": {
+     "median": 500.55,
+     "low": 493.58,
+     "high": 501.17
+    },
+    "decode_sum_tok_s": {
+     "median": 499.35,
+     "low": 490.92,
+     "high": 500.23
+    },
+    "first_token_s": {
+     "median": 3.193,
+     "low": 3.028,
+     "high": 3.284
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 398.21,
+     "low": 396.86,
+     "high": 399.4
+    },
+    "decode_tok_s": {
+     "median": 503.35,
+     "low": 502.77,
+     "high": 503.54
+    },
+    "decode_sum_tok_s": {
+     "median": 503.63,
+     "low": 503.11,
+     "high": 503.67
+    },
+    "first_token_s": {
+     "median": 8.63,
+     "low": 8.505,
+     "high": 8.736
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 3,
+    "per_answer": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accepted_percent": [
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp-mtp",
+   "requests": 1,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 1,
+   "total_tok_s": {
+    "median": 117.82,
+    "low": 117.82,
+    "high": 117.82
+   },
+   "decode_tok_s": {
+    "median": 124.8,
+    "low": 124.8,
+    "high": 124.8
+   },
+   "decode_sum_tok_s": {
+    "median": 124.8,
+    "low": 124.8,
+    "high": 124.8
+   },
+   "first_token_s": {
+    "median": 0.13,
+    "low": 0.13,
+    "high": 0.13
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T13:37:24Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "first",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 117.82,
+     "low": 117.82,
+     "high": 117.82
+    },
+    "decode_tok_s": {
+     "median": 124.8,
+     "low": 124.8,
+     "high": 124.8
+    },
+    "decode_sum_tok_s": {
+     "median": 124.8,
+     "low": 124.8,
+     "high": 124.8
+    },
+    "first_token_s": {
+     "median": 0.13,
+     "low": 0.13,
+     "high": 0.13
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 114.05,
+     "low": 114.05,
+     "high": 114.05
+    },
+    "decode_tok_s": {
+     "median": 120.76,
+     "low": 120.76,
+     "high": 120.76
+    },
+    "decode_sum_tok_s": {
+     "median": 120.76,
+     "low": 120.76,
+     "high": 120.76
+    },
+    "first_token_s": {
+     "median": 0.133,
+     "low": 0.133,
+     "high": 0.133
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 1,
+    "per_answer": [
+     141.0
+    ],
+    "accepted_percent": [
+     80.9
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp-mtp",
+   "requests": 8,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 1,
+   "total_tok_s": {
+    "median": 359.13,
+    "low": 359.13,
+    "high": 359.13
+   },
+   "decode_tok_s": {
+    "median": 428.7,
+    "low": 428.7,
+    "high": 428.7
+   },
+   "decode_sum_tok_s": {
+    "median": 431.53,
+    "low": 431.53,
+    "high": 431.53
+   },
+   "first_token_s": {
+    "median": 0.811,
+    "low": 0.811,
+    "high": 0.811
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T13:37:24Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 331.92,
+     "low": 331.92,
+     "high": 331.92
+    },
+    "decode_tok_s": {
+     "median": 420.73,
+     "low": 420.73,
+     "high": 420.73
+    },
+    "decode_sum_tok_s": {
+     "median": 410.02,
+     "low": 410.02,
+     "high": 410.02
+    },
+    "first_token_s": {
+     "median": 0.978,
+     "low": 0.978,
+     "high": 0.978
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 359.13,
+     "low": 359.13,
+     "high": 359.13
+    },
+    "decode_tok_s": {
+     "median": 428.7,
+     "low": 428.7,
+     "high": 428.7
+    },
+    "decode_sum_tok_s": {
+     "median": 431.53,
+     "low": 431.53,
+     "high": 431.53
+    },
+    "first_token_s": {
+     "median": 0.811,
+     "low": 0.811,
+     "high": 0.811
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 1,
+    "per_answer": [
+     143.4
+    ],
+    "accepted_percent": [
+     77.5
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp-mtp",
+   "requests": 16,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 259.575,
+    "low": 259.27,
+    "high": 259.88
+   },
+   "decode_tok_s": {
+    "median": 287.57,
+    "low": 285.12,
+    "high": 290.02
+   },
+   "decode_sum_tok_s": {
+    "median": 288.975,
+    "low": 286.47,
+    "high": 291.48
+   },
+   "first_token_s": {
+    "median": 1.3255,
+    "low": 1.171,
+    "high": 1.48
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T13:37:24Z",
+    "2026-12-27T13:41:29Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 256.775,
+     "low": 255.83,
+     "high": 257.72
+    },
+    "decode_tok_s": {
+     "median": 287.69,
+     "low": 287.39,
+     "high": 287.99
+    },
+    "decode_sum_tok_s": {
+     "median": 287.14,
+     "low": 285.07,
+     "high": 289.21
+    },
+    "first_token_s": {
+     "median": 1.2935,
+     "low": 1.236,
+     "high": 1.351
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 259.575,
+     "low": 259.27,
+     "high": 259.88
+    },
+    "decode_tok_s": {
+     "median": 287.57,
+     "low": 285.12,
+     "high": 290.02
+    },
+    "decode_sum_tok_s": {
+     "median": 288.975,
+     "low": 286.47,
+     "high": 291.48
+    },
+    "first_token_s": {
+     "median": 1.3255,
+     "low": 1.171,
+     "high": 1.48
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     144.3,
+     143.9
+    ],
+    "accepted_percent": [
+     76.3,
+     76.9
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp-mtp",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 2,
+   "total_tok_s": {
+    "median": 385.815,
+    "low": 384.63,
+    "high": 387.0
+   },
+   "decode_tok_s": {
+    "median": 445.315,
+    "low": 441.85,
+    "high": 448.78
+   },
+   "decode_sum_tok_s": {
+    "median": 436.905,
+    "low": 434.96,
+    "high": 438.85
+   },
+   "first_token_s": {
+    "median": 1.768,
+    "low": 1.761,
+    "high": 1.775
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T13:37:24Z",
+    "2026-12-27T13:41:29Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "after warm-up",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 380.19,
+     "low": 379.62,
+     "high": 380.76
+    },
+    "decode_tok_s": {
+     "median": 447.54,
+     "low": 446.87,
+     "high": 448.21
+    },
+    "decode_sum_tok_s": {
+     "median": 437.965,
+     "low": 437.08,
+     "high": 438.85
+    },
+    "first_token_s": {
+     "median": 1.9615,
+     "low": 1.891,
+     "high": 2.032
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 385.815,
+     "low": 384.63,
+     "high": 387.0
+    },
+    "decode_tok_s": {
+     "median": 445.315,
+     "low": 441.85,
+     "high": 448.78
+    },
+    "decode_sum_tok_s": {
+     "median": 436.905,
+     "low": 434.96,
+     "high": 438.85
+    },
+    "first_token_s": {
+     "median": 1.768,
+     "low": 1.761,
+     "high": 1.775
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 2,
+    "per_answer": [
+     143.8,
+     145.5
+    ],
+    "accepted_percent": [
+     76.8,
+     74.8
+    ]
+   }
+  },
+  {
+   "series": "llama.cpp-mtp",
+   "requests": 64,
+   "slots": 64,
+   "status": "ok",
+   "note": null,
+   "rounds": 1,
+   "total_tok_s": {
+    "median": 478.35,
+    "low": 478.35,
+    "high": 478.35
+   },
+   "decode_tok_s": {
+    "median": 619.43,
+    "low": 619.43,
+    "high": 619.43
+   },
+   "decode_sum_tok_s": {
+    "median": 584.45,
+    "low": 584.45,
+    "high": 584.45
+   },
+   "first_token_s": {
+    "median": 4.209,
+    "low": 4.209,
+    "high": 4.209
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T13:33:20Z"
+   ],
+   "model_file": "2026-12-07",
+   "wave_used": "first",
+   "first_wave": {
+    "total_tok_s": {
+     "median": 478.35,
+     "low": 478.35,
+     "high": 478.35
+    },
+    "decode_tok_s": {
+     "median": 619.43,
+     "low": 619.43,
+     "high": 619.43
+    },
+    "decode_sum_tok_s": {
+     "median": 584.45,
+     "low": 584.45,
+     "high": 584.45
+    },
+    "first_token_s": {
+     "median": 4.209,
+     "low": 4.209,
+     "high": 4.209
+    }
+   },
+   "after_warm_up": {
+    "total_tok_s": {
+     "median": 392.74,
+     "low": 392.74,
+     "high": 392.74
+    },
+    "decode_tok_s": {
+     "median": 619.31,
+     "low": 619.31,
+     "high": 619.31
+    },
+    "decode_sum_tok_s": {
+     "median": 573.56,
+     "low": 573.56,
+     "high": 573.56
+    },
+    "first_token_s": {
+     "median": 11.354,
+     "low": 11.354,
+     "high": 11.354
+    }
+   },
+   "tokens_per_step": null,
+   "cut_short": 0,
+   "failed": 0,
+   "most_cached_tokens": 13,
+   "drafts": {
+    "starts": 1,
+    "per_answer": [
+     143.9
+    ],
+    "accepted_percent": [
+     76.8
+    ]
+   }
+  }
+ ],
+ "first_after_start": [
+  {
+   "series": "konyok",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 1,
+   "total_tok_s": {
+    "median": 581.24,
+    "low": 581.24,
+    "high": 581.24
+   },
+   "first_token_s": {
+    "median": 2.474,
+    "low": 2.474,
+    "high": 2.474
+   },
+   "build": "konyok 0.1.0, commit 14ff085e46c7",
+   "binary_sha256": "2cdf8c7621dac117f20814a8f8036cfe552b45550eda2fa956919b2c093bfc1f",
+   "dates": [
+    "2026-12-27T17:02:47Z"
+   ],
+   "model_file": "2026-12-07"
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "note": null,
+   "rounds": 1,
+   "total_tok_s": {
+    "median": 305.28,
+    "low": 305.28,
+    "high": 305.28
+   },
+   "first_token_s": {
+    "median": 1.827,
+    "low": 1.827,
+    "high": 1.827
+   },
+   "build": "llama.cpp 1.2.0, commit 7b923e60a",
+   "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+   "dates": [
+    "2026-12-27T12:43:24Z"
+   ],
+   "model_file": "2026-12-04"
+  }
+ ],
+ "llama_no_prompt_cache_64": {
+  "series": "llama.cpp-mtp",
+  "requests": 64,
+  "slots": 64,
+  "status": "ok",
+  "note": null,
+  "rounds": 2,
+  "total_tok_s": {
+   "median": 491.545,
+   "low": 483.21,
+   "high": 499.88
+  },
+  "decode_tok_s": {
+   "median": 624.255,
+   "low": 616.99,
+   "high": 631.52
+  },
+  "decode_sum_tok_s": {
+   "median": 585.57,
+   "low": 572.79,
+   "high": 598.35
+  },
+  "first_token_s": {
+   "median": 3.277,
+   "low": 3.164,
+   "high": 3.39
+  },
+  "build": "llama.cpp 1.2.0, commit 7b923e60a",
+  "binary_sha256": "fe843b5dedf430ba4067ab6da15f1dbc5bbf1250544844194b313b3e5c14acf5",
+  "dates": [
+   "2026-12-27T13:28:08Z",
+   "2026-12-27T13:31:53Z"
+  ],
+  "model_file": "2026-12-07",
+  "wave_used": "after warm-up",
+  "first_wave": {
+   "total_tok_s": {
+    "median": 485.36,
+    "low": 481.75,
+    "high": 488.97
+   },
+   "decode_tok_s": {
+    "median": 625.585,
+    "low": 625.27,
+    "high": 625.9
+   },
+   "decode_sum_tok_s": {
+    "median": 590.43,
+    "low": 588.63,
+    "high": 592.23
+   },
+   "first_token_s": {
+    "median": 4.172,
+    "low": 3.816,
+    "high": 4.528
+   }
+  },
+  "after_warm_up": {
+   "total_tok_s": {
+    "median": 491.545,
+    "low": 483.21,
+    "high": 499.88
+   },
+   "decode_tok_s": {
+    "median": 624.255,
+    "low": 616.99,
+    "high": 631.52
+   },
+   "decode_sum_tok_s": {
+    "median": 585.57,
+    "low": 572.79,
+    "high": 598.35
+   },
+   "first_token_s": {
+    "median": 3.277,
+    "low": 3.164,
+    "high": 3.39
+   }
+  },
+  "tokens_per_step": null,
+  "cut_short": 0,
+  "failed": 0,
+  "most_cached_tokens": 13,
+  "drafts": {
+   "starts": 2,
+   "per_answer": [
+    144.2,
+    145.0
+   ],
+   "accepted_percent": [
+    76.4,
+    75.4
+   ]
+  },
+  "settings": "engine defaults plus --spec-type draft-mtp --spec-draft-n-max 1 --cache-ram 0"
+ },
+ "headline": {
+  "requests": 64,
+  "slots": 64,
+  "konyok_total_tok_s": 1036.105,
+  "llama_total_tok_s": 491.545,
+  "llama_series": "llama.cpp-mtp",
+  "llama_wave": "after warm-up",
+  "llama_prompt_cache_off": true,
+  "llama_setting": "with its own drafts and its prompt cache off",
+  "factor": 2.108
+ },
+ "memory": [
+  {
+   "series": "konyok",
+   "requests": 8,
+   "slots": 8,
+   "status": "ok",
+   "rounds": 1,
+   "peak_gb": 32.99,
+   "own_gb": 7.39,
+   "model_file_gb": 25.6,
+   "build": "konyok 0.1.0, commit 2312480e06a9"
+  },
+  {
+   "series": "konyok",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "rounds": 1,
+   "peak_gb": 40.9,
+   "own_gb": 13.7,
+   "model_file_gb": 27.21,
+   "build": "konyok 0.1.0, commit 2312480e06a9"
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 8,
+   "slots": 8,
+   "status": "ok",
+   "rounds": 1,
+   "peak_gb": 27.36,
+   "own_gb": 3.17,
+   "model_file_gb": 24.18,
+   "build": "llama.cpp 1.2.0, commit 7b923e60a"
+  },
+  {
+   "series": "llama.cpp",
+   "requests": 32,
+   "slots": 32,
+   "status": "ok",
+   "rounds": 1,
+   "peak_gb": 35.33,
+   "own_gb": 10.58,
+   "model_file_gb": 24.75,
+   "build": "llama.cpp 1.2.0, commit 7b923e60a"
+  }
+ ],
+ "accuracy": [
+  {
+   "series": "konyok",
+   "status": "ok",
+   "chunk_tokens": 4096,
+   "positions": 554,
+   "mean_kl": 0.0121575869556188,
+   "max_kl": 0.6107933137707803,
+   "same_best_token": 0.9638989169675091
+  },
+  {
+   "series": "llama.cpp",
+   "status": "ok",
+   "chunk_tokens": 512,
+   "positions": 554,
+   "mean_kl": 0.01329299425790893,
+   "max_kl": 0.8443453104565809,
+   "same_best_token": 0.9711191335740073
+  }
+ ],
+ "notes": {
+  "one_request": "With one request konyok now drafts: about 137 drafts per answer of 256 tokens, 79 % accepted.",
+  "eight_requests": "At 8 requests konyok hardly drafts (about 3 per answer) and is about 3 % slower than mtp = false, which was measured with the earlier commit.",
+  "memory": "konyok needs more memory than llama.cpp: about 20 % more at 8 requests and 16 % more at 32. konyok ran as shipped with drafts on, llama.cpp with its defaults and without drafts.",
+  "after_start": "Right after a start konyok is slower. With 32 requests as the very first wave its first token also takes longer than with llama.cpp."
+ },
+ "accuracy_verdict": "The two engines are too close to call here. konyok has the lower mean and the lower largest divergence, llama.cpp picks the same best token slightly more often."
+}

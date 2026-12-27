@@ -24,6 +24,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* language list: a click elsewhere or Escape closes it */
+  var langs = $(".langs");
+  if (langs) {
+    document.addEventListener("click", function (e) { if (!langs.contains(e.target)) langs.open = false; });
+    langs.addEventListener("keydown", function (e) { if (e.key === "Escape") { langs.open = false; $("summary", langs).focus(); } });
+  }
+
   /* ---------- audience tabs ---------- */
   var tablist = $("[role=tablist]");
   if (tablist) {
@@ -98,6 +105,9 @@
   }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
   $$(".reveal").forEach(function (el) { revealIO.observe(el); });
 
+  /* on a phone the long tables start folded, the charts above them say the main thing */
+  if (window.matchMedia("(max-width: 640px)").matches) $$(".exact").forEach(function (el) { el.open = false; });
+
   var sleepIO = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle("asleep", !e.isIntersecting); });
   }, { rootMargin: "10% 0px" });
@@ -164,11 +174,12 @@
     var btn = $(".copy", block);
     var code = $("pre", block);
     if (!btn || !code) return;
+    var label = btn.getAttribute("aria-label");
     btn.addEventListener("click", function () {
       var text = code.textContent.replace(/\n+$/, "");
       function done() {
         btn.classList.add("done");
-        btn.setAttribute("aria-label", "Copied");
+        btn.setAttribute("aria-label", btn.getAttribute("data-copied"));
         if (!reduced) {
           for (var i = 0; i < 8; i++) {
             var s = document.createElement("i");
@@ -182,7 +193,7 @@
             setTimeout(function (el) { return function () { el.remove(); }; }(s), 700);
           }
         }
-        setTimeout(function () { btn.classList.remove("done"); btn.setAttribute("aria-label", "Copy"); }, 1600);
+        setTimeout(function () { btn.classList.remove("done"); btn.setAttribute("aria-label", label); }, 1600);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, done);

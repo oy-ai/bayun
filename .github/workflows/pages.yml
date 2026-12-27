@@ -18,7 +18,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir site && cp -R index.html app.js style.css favicon.svg logo.svg screens .well-known .nojekyll site/
+      - run: mkdir site && cp -R 404.html app.js style.css favicon.svg favicon-96.png apple-touch-icon.png favicon.ico icon-192.png icon-512.png site.webmanifest logo.svg robots.txt fe460aecb15e34d4a97e01c0e30b45d9.txt share screens .well-known .nojekyll site/
+      - run: node build.mjs site
+      # The installer comes from the konyok release, there is no copy of it here. If the release or the Mac archive cannot
+      # be downloaded without a login, this step fails and the page is not published.
+      - run: |
+          curl -fsSL --retry 3 -o site/install.sh https://github.com/oy-ai/konyok/releases/download/v0.1.0/install.sh
+          head -n 1 site/install.sh | grep -qx '#!/bin/sh'
+          sh -n site/install.sh
+          curl -fsSIL --retry 3 -o /dev/null https://github.com/oy-ai/konyok/releases/latest/download/konyok-macos-arm64.tar.gz
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
