@@ -212,26 +212,6 @@
     $$("[data-count]").forEach(function (el) { countIO.observe(el); });
   }
 
-  /* ---------- install command for the visitor's OS ---------- */
-  (function () {
-    var cmds = {
-      unix: "curl -fsSL https://oy-ai.dev/install.sh | sh",
-      win: "irm https://oy-ai.dev/install.ps1 | iex"
-    };
-    var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
-    var os = /win/i.test(ua) ? "win" : "unix";
-    function apply(k) {
-      $$("[data-install]").forEach(function (el) {
-        el.textContent = el.textContent.split(cmds.unix).join(cmds[k]).split(cmds.win).join(cmds[k]);
-      });
-      $$("[data-os]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-os") === k ? "true" : "false"); });
-    }
-    $$("[data-os]").forEach(function (b) {
-      b.addEventListener("click", function () { apply(b.getAttribute("data-os")); });
-    });
-    apply(os);
-  })();
-
   /* ---------- koschei download: pick the asset for the visitor's OS ---------- */
   (function () {
     var KOSCHEI_RELEASED = false;
@@ -258,31 +238,6 @@
     /* unknown OS: keep the default link to the releases page */
   })();
 
-  /* ---------- typing install command ---------- */
-  var typeEl = $("[data-type]");
-  if (typeEl && !reduced) {
-    var full = typeEl.textContent;
-    var started = false;
-    var typeIO = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting || started) return;
-        started = true;
-        typeIO.disconnect();
-        typeEl.textContent = "";
-        var cur = document.createElement("span");
-        cur.className = "type-cursor";
-        cur.setAttribute("aria-hidden", "true");
-        typeEl.after(cur);
-        var i = 0;
-        (function tick() {
-          typeEl.textContent = full.slice(0, ++i);
-          if (i < full.length) setTimeout(tick, 26 + Math.random() * 30);
-          else setTimeout(function () { cur.remove(); }, 1600);
-        })();
-      });
-    }, { threshold: 0.5 });
-    typeIO.observe(typeEl);
-  }
   /* ---------- koschei screenshots carousel (no autoplay) ---------- */
   var shotsTrack = document.getElementById("shots-track");
   if (shotsTrack) {

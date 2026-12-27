@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>konyok · Local LLM inference. One binary. Metal, CUDA, Vulkan.</title>
-<meta name="description" content="Local LLM inference. One binary. Metal, CUDA, Vulkan.">
+<title>konyok · Local LLM inference on Macs with Apple silicon</title>
+<meta name="description" content="Local LLM inference in Rust. Supported on Macs with Apple silicon; CUDA, Vulkan and Windows are in progress.">
 <meta name="theme-color" id="meta-theme" content="#07080f">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script>
@@ -18,8 +18,8 @@
   if (m) m.setAttribute("content", t === "light" ? "#f5f6fc" : "#07080f");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=9">
-<script src="app.js?v=7" defer></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script src="app.js?v=8" defer></script>
 </head>
 <body data-audience="hobby">
 
@@ -92,7 +92,7 @@
       <a href="#benchmarks">Benchmarks</a>
       <a href="#koschei">Koschei</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/oy-ai/konyok" rel="noopener">GitHub</a>
+      <span class="soon">GitHub: soon</span>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5"/></svg>
@@ -107,7 +107,7 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-art reveal" aria-hidden="true">
     <svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="heroArtT">
-      <title id="heroArtT">A glowing model graph; tokens run along its edges, a humpbacked horse assembles from the same nodes, and three GPU chips — Metal, CUDA, Vulkan — sit below.</title>
+      <title id="heroArtT">A glowing model graph; tokens run along its edges, a humpbacked horse assembles from the same nodes, and three GPU chips sit below: Metal, which is supported, and CUDA and Vulkan, which are in progress.</title>
 
       <!-- edges: faint base + running token -->
       <g>
@@ -184,7 +184,9 @@
         <g color="#e879f9"><g class="chip-in" style="--td:.8s"><use href="#chip" x="698" y="566" width="48" height="48"/></g></g>
         <text class="sc-txt" x="482" y="640" text-anchor="middle" style="font-size:13px">Metal</text>
         <text class="sc-txt" x="602" y="640" text-anchor="middle" style="font-size:13px">CUDA</text>
+        <text class="sc-txt" x="602" y="656" text-anchor="middle">in progress</text>
         <text class="sc-txt" x="722" y="640" text-anchor="middle" style="font-size:13px">Vulkan</text>
+        <text class="sc-txt" x="722" y="656" text-anchor="middle">in progress</text>
       </g>
     </svg>
   </div>
@@ -192,19 +194,12 @@
   <div class="wrap">
     <div class="hero-inner">
       <h1 id="hero-h">konyok</h1>
-      <p class="lead">Local LLM inference. One binary. Metal, CUDA, Vulkan.</p>
-      <div class="codeblock install" id="install-cmd">
-        <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
-        <pre><code><span data-type data-install>curl -fsSL https://oy-ai.dev/install.sh | sh</span></code></pre>
-      </div>
-      <div class="os-pick" role="group" aria-label="Operating system">
-        <button type="button" data-os="unix">macOS · Linux</button>
-        <button type="button" data-os="win">Windows</button>
-      </div>
+      <p class="lead">Local LLM inference in Rust. Supported on Macs with Apple silicon. CUDA, Vulkan and Windows are in progress.</p>
+      <p class="release-note" id="source"><strong>The source release is coming soon.</strong> There are no ready-made binaries yet.</p>
+      <p class="muted">We have been building konyok since October 2026 as a side project: non-profit, just for fun.</p>
       <div class="cta">
-        <a class="btn primary" href="#install-cmd" data-magnet>Install</a>
-        <a class="btn ghost" href="#benchmarks">Benchmarks</a>
-        <a class="btn ghost" href="https://github.com/oy-ai/konyok" rel="noopener">GitHub</a>
+        <a class="btn primary" href="#benchmarks" data-magnet>Benchmarks</a>
+        <a class="btn ghost" href="#faq">FAQ</a>
       </div>
     </div>
   </div>
@@ -225,7 +220,7 @@
     <div class="panel active" id="panel-hobby" role="tabpanel" aria-labelledby="tab-hobby" tabindex="0">
       <div class="panel-main">
         <div class="reveal">
-          <p class="panel-sub">Download, run, point your chat app at it. Nothing leaves your machine.</p>
+          <p class="panel-sub">Run a model on your own Mac and point your chat app at it. Your chats stay on your machine.</p>
         </div>
         <div class="art reveal" style="--i:1">
           <svg viewBox="0 0 560 380" role="img" aria-labelledby="hobbyT">
@@ -293,7 +288,7 @@
             <g color="#e879f9"><rect x="86" y="30" width="30" height="30" rx="7" fill="rgba(232,121,249,.13)" stroke="currentColor" stroke-width="2"/><path d="M96 52 l5 -12 5 12 z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></g>
             <circle class="sc-node sc-blink" cx="68" cy="45" r="2.6"/>
           </g></svg></div>
-          <p>Mac with Apple Silicon, NVIDIA card, or AMD/Intel via Vulkan.</p>
+          <p>Supported today: Macs with Apple silicon. NVIDIA, AMD and Windows are in progress.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -309,7 +304,7 @@
             <rect x="52" y="66" width="32" height="20" rx="4" fill="rgba(7,8,15,.5)" stroke="#2dd4bf" stroke-width="1.8"/>
             <path d="M57 76 l4 -4 4 4 M65 76 h8" stroke="#2dd4bf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
           </g></svg></div>
-          <p>OpenAI-compatible API on localhost: works with the chat apps and editor plugins you already use.</p>
+          <p>OpenAI-compatible API on localhost, for chat apps and editor plugins that let you set the server address.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:2">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -326,7 +321,7 @@
             <path d="M58 68 l5 5 10 -10" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M84 68 h14" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>No Python, no Docker, no CUDA toolkit. One install command, no sudo.</p>
+          <p>No Python and no Docker. The source release builds with Rust and the Xcode command-line tools.</p>
         </article>
       </div>
 
@@ -371,7 +366,7 @@
             <path d="M8 80 h104" stroke="rgba(148,163,255,.35)" stroke-width="2" stroke-linecap="round"/>
             <path class="sc-line sc-run" pathLength="100" d="M8 66 h14" style="--td:.4s"/>
           </g></svg></div>
-          <p>A backend for home automation and voice: fast enough to answer before you finish turning around.</p>
+          <p>A backend for home automation and voice in your own home.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:3">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -391,55 +386,50 @@
 
       <div class="codeblock reveal">
         <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
-        <pre><code data-install>curl -fsSL https://oy-ai.dev/install.sh | sh
-konyok serve</code></pre>
+        <pre><code>konyok pull hf:Qwen/Qwen3-0.6B-GGUF:Q8_0
+
+cat &gt; small.toml &lt;&lt;'EOF'
+[[model]]
+id = "qwen3-0.6b"
+path = "hf:Qwen/Qwen3-0.6B-GGUF:Q8_0"
+device = "metal:0"
+EOF
+konyok serve --config small.toml --bind 127.0.0.1:8080</code></pre>
       </div>
+      <p class="code-cap">For when the source release is out: a small first model (0.6 GB), served on your Mac.</p>
     </div>
 
     <!-- ========== ENTHUSIAST ========== -->
     <div class="panel" id="panel-enthusiast" role="tabpanel" aria-labelledby="tab-enthusiast" tabindex="0" hidden>
       <div class="panel-main">
         <div class="reveal">
-          <p class="panel-sub">Faster than llama.cpp on the models we run every day. Methodology and commands below; run them yourself.</p>
+          <p class="panel-sub">First numbers with many requests at once. They are preliminary, and we say what is missing.</p>
         </div>
         <div class="art reveal" style="--i:1">
           <svg viewBox="0 0 560 380" role="img" aria-labelledby="entT">
-            <title id="entT">A race track: the little horse overtakes a friendly llama; speedometers above show the real numbers — 83.3 against 60.9 tokens per second.</title>
+            <title id="entT">A race track with the little horse; two speedometers above show 707 tokens per second with 32 requests at once and 911 with 64.</title>
             <!-- speedometers -->
             <g>
               <circle cx="150" cy="84" r="44" fill="rgba(45,212,191,.07)" stroke="rgba(148,163,255,.35)" stroke-width="2"/>
               <path d="M118 108 A38 38 0 1 1 182 108" fill="none" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/>
               <path d="M150 84 L172 62" stroke="#2dd4bf" stroke-width="3.4" stroke-linecap="round"/>
               <circle cx="150" cy="84" r="4" fill="#2dd4bf"/>
-              <text x="150" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="#2dd4bf">83.3</text>
-              <text x="150" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.9)">tok/s</text>
+              <text x="150" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="#2dd4bf">707</text>
+              <text x="150" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.9)">tok/s · 32 requests</text>
             </g>
             <g>
               <circle cx="360" cy="84" r="44" fill="rgba(148,163,185,.05)" stroke="rgba(148,163,255,.3)" stroke-width="2"/>
-              <path d="M328 108 A38 38 0 1 1 392 108" fill="none" stroke="rgba(148,163,185,.55)" stroke-width="4" stroke-linecap="round"/>
-              <path d="M360 84 L372 68" stroke="rgba(203,213,225,.8)" stroke-width="3.4" stroke-linecap="round"/>
-              <circle cx="360" cy="84" r="4" fill="rgba(203,213,225,.8)"/>
-              <text x="360" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="rgba(203,213,225,.85)">60.9</text>
-              <text x="360" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.75)">tok/s</text>
+              <path d="M328 108 A38 38 0 1 1 392 108" fill="none" stroke="url(#gA)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M360 84 L389 70" stroke="#2dd4bf" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="360" cy="84" r="4" fill="#2dd4bf"/>
+              <text x="360" y="152" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="21" font-weight="700" fill="#2dd4bf">911</text>
+              <text x="360" y="170" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="rgba(148,163,185,.9)">tok/s · 64 requests</text>
             </g>
             <!-- track -->
             <path d="M16 330 C170 300 380 330 544 288" fill="none" stroke="rgba(148,163,255,.35)" stroke-width="2.4"/>
             <path d="M16 356 C170 326 380 356 544 314" fill="none" stroke="rgba(148,163,255,.35)" stroke-width="2.4"/>
             <path class="sc-line sc-run" pathLength="100" d="M16 343 C170 313 380 343 544 301" style="--td:.5s"/>
-            <!-- llama, friendly, behind -->
-            <g transform="translate(150,236)" color="#f5d0fe">
-              <g class="sc-bob" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 26 C10 12 34 8 48 12 C58 15 64 14 70 10"/>
-                <path d="M64 18 C56 28 34 32 18 30"/>
-                <path d="M68 12 L74 2 L80 10" />
-                <path d="M74 4 L74 -4"/>
-                <path d="M20 30 L18 46 M30 31 L30 47 M50 27 L52 44 M60 24 L64 42"/>
-                <path d="M8 26 C2 28 0 34 2 40"/>
-                <circle cx="76" cy="6" r="5"/>
-              </g>
-              <circle cx="78" cy="5" r="1.4" fill="currentColor"/>
-            </g>
-            <!-- konyok, ahead -->
+            <!-- konyok -->
             <g transform="translate(330,222)" color="#2dd4bf">
               <g class="sc-bob" style="animation-delay:.4s">
                 <use href="#horse" width="130" height="98"/>
@@ -470,7 +460,7 @@ konyok serve</code></pre>
               <path d="M74 66 h36" stroke="rgba(148,163,255,.4)" stroke-width="2" stroke-linecap="round"/>
             </g>
           </g></svg></div>
-          <p>Bonsai 2 27B: 1.64× prompt, 1.37× generation vs llama.cpp on an M5 Ultra.</p>
+          <p>Qwen4-35B-A3B on an M5 Ultra: 707 tokens/s in total with 32 requests at once, 911 with 64. Prompt time is included.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -486,7 +476,7 @@ konyok serve</code></pre>
             <circle class="sc-node" cx="100" cy="45" r="4"/>
             <circle class="sc-node" cx="98" cy="68" r="4"/>
           </g></svg></div>
-          <p>PQ2_0, a 2-bit weight format: Bonsai 2.5 with multi-token prediction at 83 tok/s.</p>
+          <p>2-bit weight formats, PQ2_0 and Q2_0, for the Bonsai models.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:2">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -502,7 +492,7 @@ konyok serve</code></pre>
               <path class="sc-blink" style="animation-delay:.6s" d="M92 58 h14"/>
             </g>
           </g></svg></div>
-          <p>MoE models: Qwen4-35B-A3B at 140 tok/s (llama.cpp: 83), Qwen3.6-35B-A3B at 164 tok/s generation.</p>
+          <p>llama.cpp was not run in this test, so it does not say which engine is faster. A comparison is planned.</p>
         </article>
       </div>
 
@@ -519,7 +509,7 @@ konyok serve</code></pre>
               <path class="sc-blink" d="M8 30 h10"/><path class="sc-blink" style="animation-delay:.4s" d="M6 45 h12"/>
             </g>
           </g></svg></div>
-          <p>Running a 35B MoE model on a desktop at conversation speed.</p>
+          <p>Running a 35B mixture-of-experts model on a desktop Mac.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -543,7 +533,7 @@ konyok serve</code></pre>
             <path d="M96 16 l10 4 -10 4 z" fill="url(#gA)"/>
             <path class="sc-line sc-run" pathLength="100" d="M14 32 h76" style="--td:.3s"/>
           </g></svg></div>
-          <p>Head-to-head engine comparisons: same GGUF, same prompt, published commands.</p>
+          <p>Comparing engines on your own machine, on the same GGUF file.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:3">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -558,22 +548,23 @@ konyok serve</code></pre>
               <circle class="sc-node sc-blink" cx="72" cy="56" r="3"/>
             </g>
           </g></svg></div>
-          <p>Serving several models at once, each with its own memory budget.</p>
+          <p>Serving several models from one server, within a memory budget you set.</p>
         </article>
       </div>
 
       <div class="codeblock reveal">
         <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
-        <pre><code>konyok bench -m model.gguf -p 512 -n 128 -r 3
-llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
+        <pre><code>konyok bench --model model.gguf --device metal:0 -p 512 -n 128 -r 3 --ubatch 512
+llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512 -n 128 -r 3</code></pre>
       </div>
+      <p class="code-cap">One request, konyok next to llama.cpp on the same file.</p>
     </div>
 
     <!-- ========== RESEARCH ========== -->
     <div class="panel" id="panel-research" role="tabpanel" aria-labelledby="tab-research" tabindex="0" hidden>
       <div class="panel-main">
         <div class="reveal">
-          <p class="panel-sub">Same input, same bits. Every run can be checked against a stored reference.</p>
+          <p class="panel-sub">Exact mode keeps requests from changing each other. The tools to compare logits come with the engine.</p>
         </div>
         <div class="art reveal" style="--i:1">
           <svg viewBox="0 0 560 380" role="img" aria-labelledby="resT">
@@ -621,7 +612,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path d="M82 34 h14 M82 44 h14" stroke="url(#gA)" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M84 62 l6 6 12 -12" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </g></svg></div>
-          <p>exact mode: bit-identical output across runs, checked against stored reference dumps.</p>
+          <p>Exact mode: a request gets the same bits alone and among others. Not yet for Bonsai with more than 8 requests at once.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -636,7 +627,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             </g>
             <circle class="sc-node" cx="22" cy="38" r="2.6"/><circle class="sc-node" cx="42" cy="26" r="2.6"/><circle class="sc-node" cx="62" cy="44" r="2.6"/><circle class="sc-node" cx="82" cy="20" r="2.6"/><circle class="sc-node" cx="100" cy="36" r="2.6"/>
           </g></svg></div>
-          <p>Kernel traces: every GPU launch per token, with timings.</p>
+          <p>A built-in profiler shows where the time of a run goes.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:2">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -647,7 +638,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path class="sc-line sc-run" pathLength="100" d="M40 40 C48 30 56 30 60 34" style="--td:.3s"/>
             <path d="M36 68 h28" stroke="rgba(199,210,254,.4)" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>MDF: models as documents, not code. Public format in v0.2.</p>
+          <p>MDF: an architecture is a model file, not code. The format may still change.</p>
         </article>
       </div>
 
@@ -664,7 +655,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
               <path d="M102 38 l10 10" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
             </g>
           </g></svg></div>
-          <p>Evaluating a fine-tune: run base and tuned model in exact mode and diff the logits token by token, with no run-to-run noise in the way.</p>
+          <p>Evaluating a fine-tune: dump the logits of the base and the tuned model and compare them token by token.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -676,7 +667,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path class="sc-line sc-run" pathLength="100" d="M76 58 C90 64 96 70 102 78" style="--td:1.4s"/>
             <circle class="sc-node" cx="104" cy="20" r="3.4"/><circle class="sc-node" cx="104" cy="50" r="3.4"/><circle class="sc-node" cx="104" cy="80" r="3.4"/>
           </g></svg></div>
-          <p>Reproducible results: publish the model, the prompt and the konyok version, and anyone gets the same bits.</p>
+          <p>Repeatable results: in exact mode, the same build on the same chip gives the same bits for the same prompt.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:2">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -689,7 +680,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <rect x="96" y="52" width="18" height="18" rx="5" fill="rgba(129,140,248,.25)" stroke="#818cf8" stroke-width="2"/>
             <circle class="sc-node" cx="20" cy="30" r="3.4"/><circle class="sc-node" cx="70" cy="58" r="3.4"/>
           </g></svg></div>
-          <p>Model surgery <span class="badge">v0.2</span>: edit the model document to drop or repeat layers, stitch blocks from different models, switch off attention heads or MoE experts, and see what changes.</p>
+          <p>Model surgery <span class="badge">planned</span>: edit the model document to drop or repeat layers, stitch blocks from different models, switch off attention heads or MoE experts, and see what changes.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:3">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -701,31 +692,31 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <circle class="sc-node sc-blink" cx="94" cy="45" r="3.4"/>
             <path d="M60 30 l4 -8 M66 60 l4 8" stroke="rgba(232,121,249,.5)" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>Interpretability and steering <span class="badge">v0.2</span>: read activations at any node of the graph, or add a vector there — ablation and abliteration experiments without forking an engine.</p>
+          <p>Interpretability and steering <span class="badge">planned</span>: read activations at any node of the graph, or add a vector there — ablation and abliteration experiments without forking an engine.</p>
         </article>
       </div>
 
       <div class="codeblock reveal">
         <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
-        <pre><code>konyok --prefill-gemm exact dump \
+        <pre><code>konyok dump --device metal:0 \
   --model qwen3.6-35b-a3b-Q4_K_XL.gguf \
-  --prompts prompts.txt \
+  --prompts prompts.jsonl \
   --out dump/ \
   --taps l_out-12,attn_norm-12 \
   --n-greedy 32</code></pre>
       </div>
-      <p class="code-cap"><code>exact</code> runs at f32 precision instead of the fast int8 activations; <code>dump</code> writes logits, greedy continuations, and the activations of the tapped graph nodes (<code>--taps</code>) in a format you can diff against llama.cpp.</p>
+      <p class="code-cap"><code>dump</code> writes logits, greedy continuations, and the activations of the tapped graph nodes (<code>--taps</code>) in a format you can diff against llama.cpp.</p>
     </div>
 
     <!-- ========== DEV ========== -->
     <div class="panel" id="panel-dev" role="tabpanel" aria-labelledby="tab-dev" tabindex="0" hidden>
       <div class="panel-main">
         <div class="reveal">
-          <p class="panel-sub">One static binary with a predictable footprint. No Python runtime in production.</p>
+          <p class="panel-sub">One program with an OpenAI-compatible API and no Python at run time. Still early: APIs and config keys may change.</p>
         </div>
         <div class="art reveal" style="--i:1">
           <svg viewBox="0 0 560 380" role="img" aria-labelledby="devT">
-            <title id="devT">One signed binary cube rides a CI conveyor past checkmarks, then unpacks into a server rack, a laptop and a small edge box.</title>
+            <title id="devT">One program, drawn as a cube, rides a CI conveyor past checkmarks, then unpacks into a server rack, a laptop and a small edge box.</title>
             <!-- conveyor -->
             <rect x="24" y="252" width="300" height="10" rx="5" fill="rgba(148,163,255,.25)"/>
             <g fill="rgba(148,163,255,.4)">
@@ -784,7 +775,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path d="M84 30 A20 20 0 1 0 96 52" fill="none" stroke="#2dd4bf" stroke-width="2.8" stroke-linecap="round"/>
             <path d="M96 52 l-2 -10 m2 10 l-10 -2" fill="none" stroke="#2dd4bf" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
           </g></svg></div>
-          <p>Signed releases, auto-update with rollback.</p>
+          <p>Models load on demand and unload again when they are idle.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -796,7 +787,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path d="M92 24 l14 5 v12 c0 9 -6 15 -14 18 c-8 -3 -14 -9 -14 -18 v-12 z" fill="rgba(45,212,191,.14)" stroke="#2dd4bf" stroke-width="2" stroke-linejoin="round"/>
             <path d="M86 40 l4 4 9 -9" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           </g></svg></div>
-          <p>Dependency licenses checked in CI; NOTICES shipped with every build.</p>
+          <p>Dependency licenses are checked in CI, and a list of them comes with the source.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:2">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -808,7 +799,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path d="M112 46 l6 -4 m-6 10 l6 0" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round"/>
             <path d="M84 74 h28" stroke="rgba(148,163,255,.35)" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>Memory budget per device: a model that does not fit is refused, not swapped.</p>
+          <p>Memory budgets: a model that would leave too little free memory is not loaded.</p>
         </article>
       </div>
 
@@ -825,7 +816,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
               <rect x="54" y="46" width="12" height="10" rx="3" fill="url(#gA)"/>
             </g>
           </g></svg></div>
-          <p>A local inference backend shipped inside your app.</p>
+          <p>A local inference backend for your own app.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:1">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -850,7 +841,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             <path d="M76 36 h-5 M76 54 h-5 M110 36 h5 M110 54 h5" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
             <path d="M85 45 l5 5 10 -10" fill="none" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
           </g></svg></div>
-          <p>Deterministic LLM tests in CI: exact mode turns model output into a snapshot you can assert on.</p>
+          <p>Repeatable LLM tests: in exact mode, on the same build and chip, you can compare the output with a snapshot.</p>
         </article>
         <article class="card pcard reveal" data-tilt style="--i:3">
           <div class="pic"><svg viewBox="0 0 120 90" aria-hidden="true" focusable="false"><g class="art-in">
@@ -863,7 +854,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
             </g>
             <path d="M14 76 h92" stroke="rgba(148,163,255,.35)" stroke-width="2" stroke-linecap="round"/>
           </g></svg></div>
-          <p>Edge boxes with whatever GPU they happen to have.</p>
+          <p>A Mac that serves the other devices on your network, with a token or client certificates.</p>
         </article>
       </div>
 
@@ -871,7 +862,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
         <button class="copy" type="button" aria-label="Copy"><span class="ic"><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 5.5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4.5a2 2 0 0 0 2 2h1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><svg class="ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Copy</button>
         <pre><code>curl http://localhost:8080/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"bonsai","messages":[{"role":"user","content":"hi"}]}'</code></pre>
+  -d '{"model":"qwen3-0.6b","messages":[{"role":"user","content":"hi"}]}'</code></pre>
       </div>
     </div>
   </div>
@@ -958,7 +949,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
     <figure class="step reveal">
       <div class="step-art">
         <svg viewBox="0 0 1000 300" role="img" aria-labelledby="s3t">
-          <title id="s3t">One kernel flies apart into three rays, each landing on a chip: Metal, CUDA and Vulkan.</title>
+          <title id="s3t">One kernel flies apart into three rays, each landing on a chip: Metal, and CUDA and Vulkan, which are in progress.</title>
           <g>
             <rect x="110" y="110" width="120" height="80" rx="18" fill="rgba(45,212,191,.18)" stroke="url(#gA)" stroke-width="3"/>
             <rect x="148" y="134" width="44" height="32" rx="8" fill="url(#gA)" opacity=".85"/>
@@ -981,21 +972,22 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
           <g class="chip-in" style="--td:.7s" color="#2dd4bf">
             <use href="#chip" x="560" y="112" width="76" height="76"/>
             <text class="sc-txt" x="668" y="156" style="font-size:17px">CUDA</text>
+            <text class="sc-txt" x="668" y="174" style="font-size:12px">in progress</text>
             <rect x="760" y="128" width="26" height="44" rx="4" fill="none" stroke="#2dd4bf" stroke-width="2" opacity=".8"/>
             <path d="M766 138 h14 M766 148 h14 M766 158 h8" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" opacity=".8"/>
           </g>
           <g class="chip-in" style="--td:.85s" color="#e879f9">
             <use href="#chip" x="560" y="204" width="76" height="76"/>
             <text class="sc-txt" x="668" y="248" style="font-size:17px">Vulkan</text>
+            <text class="sc-txt" x="668" y="266" style="font-size:12px">in progress</text>
             <rect x="758" y="226" width="46" height="28" rx="6" fill="none" stroke="#e879f9" stroke-width="2" opacity=".8"/>
             <circle class="sc-node sc-blink" cx="770" cy="240" r="3"/>
           </g>
         </svg>
       </div>
-      <figcaption><span class="num">3</span>One kernel source, three backends. Metal on Mac, CUDA and Vulkan on Linux.</figcaption>
+      <figcaption><span class="num">3</span>Kernels are written once, in CubeCL. Metal is supported and also has hand-written kernels for the hot paths. CUDA and Vulkan are in progress.</figcaption>
     </figure>
 
-    <p class="footnote reveal">The document-driven path matches our hand-written reference bit for bit, with the same number of GPU launches per token.</p>
   </div>
 </section>
 
@@ -1003,106 +995,17 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
 <section id="benchmarks" aria-labelledby="bench-h">
   <div class="wrap">
     <h2 id="bench-h" class="reveal">Benchmarks</h2>
-    <p class="reveal muted" style="max-width:70ch">Mac Studio M5 Ultra, 2026-12-14. Prompt 512 tokens, generate 128, 3 runs, tokens/s. llama.cpp build 12110 with flash attention.</p>
-
-    <div class="bench-chart reveal" data-anim>
-      <svg viewBox="0 0 1080 700" role="img" aria-labelledby="bcT">
-        <title id="bcT">Bar chart of prompt and generation speeds: konyok against llama.cpp on Bonsai 2 27B, Bonsai 2.5, Qwen3.6-35B-A3B and Qwen4-35B-A3B, with speedup badges.</title>
-        <!-- legend -->
-        <g font-family="ui-monospace,Menlo,monospace" font-size="12.5">
-          <rect x="700" y="18" width="14" height="14" rx="4" fill="url(#gBar)"/>
-          <text x="722" y="30" fill="var(--fg-dim)">konyok</text>
-          <rect x="800" y="18" width="14" height="14" rx="4" fill="rgba(148,163,185,.38)"/>
-          <text x="822" y="30" fill="var(--fg-dim)">llama.cpp</text>
-        </g>
-
-        <!-- prompt chart -->
-        <text class="chart-title" x="240" y="52">PROMPT PROCESSING · 512 TOKENS</text>
-        <g style="--td:.1s">
-          <text class="chart-model" x="24" y="92">Bonsai 2 27B, PQ2_0</text>
-          <rect class="bar bar-k" x="240" y="76"  width="204" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="100" width="124" height="20" rx="6"/>
-          <text class="bar-val" x="454" y="91">1920</text>
-          <text class="bar-val" x="374" y="115" fill="var(--fg-dim)">1168</text>
-        </g>
-        <g style="--td:.25s">
-          <text class="chart-model" x="24" y="182">Bonsai 2.5, Q2_0</text>
-          <rect class="bar bar-k" x="240" y="166" width="208" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="190" width="130" height="20" rx="6"/>
-          <text class="bar-val" x="458" y="181">1956</text>
-          <text class="bar-val" x="380" y="205" fill="var(--fg-dim)">1219</text>
-        </g>
-        <g style="--td:.4s">
-          <text class="chart-model" x="24" y="272">Qwen3.6-35B-A3B, Q4_K_XL</text>
-          <rect class="bar bar-k" x="240" y="256" width="620" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="280" width="519" height="20" rx="6"/>
-          <text class="bar-val" x="870" y="271">5826</text>
-          <text class="bar-val" x="769" y="295" fill="var(--fg-dim)">4881</text>
-        </g>
-
-        <!-- generation chart -->
-        <text class="chart-title" x="240" y="352">GENERATION · 128 TOKENS</text>
-        <g style="--td:.55s">
-          <text class="chart-model" x="24" y="392">Bonsai 2 27B, PQ2_0</text>
-          <rect class="bar bar-k" x="240" y="376" width="315" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="400" width="230" height="20" rx="6"/>
-          <text class="bar-val" x="565" y="391">83.3</text>
-          <text class="bar-val" x="480" y="415" fill="var(--fg-dim)">60.9 ¹</text>
-        </g>
-        <g style="--td:.7s">
-          <text class="chart-model" x="24" y="482">Bonsai 2.5, Q2_0</text>
-          <rect class="bar bar-k" x="240" y="466" width="243" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="490" width="222" height="20" rx="6"/>
-          <text class="bar-val" x="493" y="481">64.4</text>
-          <text class="bar-val" x="472" y="505" fill="var(--fg-dim)">58.9</text>
-        </g>
-        <g style="--td:.85s">
-          <text class="chart-model" x="24" y="572">Qwen3.6-35B-A3B, Q4_K_XL</text>
-          <rect class="bar bar-k" x="240" y="556" width="620" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="580" width="510" height="20" rx="6"/>
-          <text class="bar-val" x="870" y="571">164.2</text>
-          <text class="bar-val" x="760" y="595" fill="var(--fg-dim)">135.2</text>
-        </g>
-        <g style="--td:1s">
-          <text class="chart-model" x="24" y="662">Qwen4-35B-A3B, Q4 ²</text>
-          <rect class="bar bar-k" x="240" y="646" width="529" height="20" rx="6"/>
-          <rect class="bar bar-l" x="240" y="670" width="313" height="20" rx="6"/>
-          <text class="bar-val" x="779" y="661">140</text>
-          <text class="bar-val" x="563" y="685" fill="var(--fg-dim)">83</text>
-        </g>
-
-        <!-- speedup badges -->
-        <g class="speed-badge" style="--td:.1s"><rect x="968" y="73" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="91" text-anchor="middle">1.64×</text></g>
-        <g class="speed-badge" style="--td:.25s"><rect x="968" y="163" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="181" text-anchor="middle">1.60×</text></g>
-        <g class="speed-badge" style="--td:.4s"><rect x="968" y="253" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="271" text-anchor="middle">1.19×</text></g>
-        <g class="speed-badge" style="--td:.55s"><rect x="968" y="373" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="391" text-anchor="middle">1.37×</text></g>
-        <g class="speed-badge" style="--td:.7s"><rect x="968" y="463" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="481" text-anchor="middle">1.09×</text></g>
-        <g class="speed-badge" style="--td:.85s"><rect x="968" y="553" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="571" text-anchor="middle">1.21×</text></g>
-        <g class="speed-badge" style="--td:1s"><rect x="968" y="643" width="88" height="26" rx="13" stroke-width="1.4"/><text x="1012" y="661" text-anchor="middle">1.69×</text></g>
-      </svg>
+    <p class="reveal muted">Preliminary. Qwen4-35B-A3B, file UD-Q4_K_XL, on a Mac Studio M5 Ultra with 512 GB, 27 December 2026, fast mode (the default). All requests arrive together.</p>
+    <div class="table-wrap reveal">
+      <table style="min-width:0">
+        <thead><tr><th>Requests at once</th><th>Tokens per second in total, prompt time included</th></tr></thead>
+        <tbody>
+          <tr><td class="num">32</td><td class="num">707</td></tr>
+          <tr><td class="num">64</td><td class="num">911</td></tr>
+        </tbody>
+      </table>
     </div>
-
-    <details class="bench-table reveal">
-      <summary>Show table</summary>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Model</th><th>konyok prompt / gen</th><th>llama.cpp prompt / gen</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Bonsai 2 27B, PQ2_0</td><td class="num">1920 / 83.3</td><td class="num">1168 / 60.9 ¹</td></tr>
-            <tr><td>Bonsai 2.5, Q2_0</td><td class="num">1956 / 64.4</td><td class="num">1219 / 58.9</td></tr>
-            <tr><td>Qwen3.6-35B-A3B, Q4_K_XL</td><td class="num">5826 / 164.2</td><td class="num">4881 / 135.2</td></tr>
-            <tr><td>Qwen4-35B-A3B, Q4 ²</td><td class="num">— / 140</td><td class="num">— / 83</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tnote">¹ Upstream llama.cpp cannot load PQ2_0; this row uses our llama.cpp fork.</p>
-      <p class="tnote">² Measured 2026-12-18, one request, decode only.</p>
-    </details>
-
-    <p class="reveal muted" style="max-width:70ch">Eight concurrent requests on Qwen4-35B-A3B: about 425 tokens/s in total with continuous batching.
-      <strong>Goal</strong> on the M5 Ultra: <strong>890</strong> tokens/s in total without multi-token prediction, <strong>1300+</strong> with it.</p>
+    <p class="tnote reveal">Each request has a one-line prompt and an answer of up to 256 tokens. Mean of two server starts; the rounds with 64 requests ranged from 854 to 964. This was a measuring build with extra probes, not a release build. The server had 64 slots; the default is at most 8. <strong>llama.cpp was not run in this test,</strong> so the table does not say which engine is faster with many requests. Nobody outside the project has repeated it.</p>
   </div>
 </section>
 
@@ -1110,11 +1013,11 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
 <section id="koschei" aria-labelledby="koschei-h">
   <div class="wrap">
     <h2 id="koschei-h" class="reveal">Koschei</h2>
-    <p class="reveal muted" style="max-width:70ch;--i:1">The desktop chat app that bundles konyok — fully offline, nothing leaves your machine.</p>
+    <p class="reveal muted" style="max-width:70ch;--i:1">A desktop chat app with konyok inside. It is not released yet.</p>
     <ul class="lose-list">
-      <li class="reveal" style="--i:2">Fully offline — chat, models and history stay on your machine.</li>
-      <li class="reveal" style="--i:3">Bundled engine — konyok ships inside the app, nothing else to install.</li>
-      <li class="reveal" style="--i:4">Source available — code and issues live on <a href="https://github.com/oy-ai/koschei" rel="noopener">GitHub</a>.</li>
+      <li class="reveal" style="--i:2">Local: with the local model, your chats and their history stay on your machine.</li>
+      <li class="reveal" style="--i:3">Engine included: konyok will come inside the app.</li>
+      <li class="reveal" style="--i:4">Source code: coming soon.</li>
     </ul>
     <div class="shots reveal" style="--i:5" role="region" aria-roledescription="carousel" aria-label="Koschei screenshots">
       <div class="shots-track" id="shots-track" tabindex="0" aria-label="Screenshots, scroll sideways or use the arrow keys">
@@ -1160,7 +1063,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
     <div class="split why-split">
       <div class="why-copy reveal" style="--i:7">
         <p>Koschei the Deathless hid his death: a needle in an egg, in a duck, in a hare, in a chest.</p>
-        <p>Ours is built the same way. The app is the chest. Inside is the agent, inside the agent the <strong>konyok</strong> engine, inside the engine the kernels, and in the kernels the needle: the optimizations. They are both its speed and its weak spot, so each one is checked bit for bit against exact mode.</p>
+        <p>Ours is built the same way. The app is the chest. Inside is the agent, inside the agent the <strong>konyok</strong> engine, inside the engine the kernels, and in the kernels the needle: the optimizations. They are both its speed and its weak spot, so we measure what they change against exact mode.</p>
         <p>And the chest never leaves your machine.</p>
       </div>
       <div class="why-nest reveal" style="--i:8">
@@ -1177,7 +1080,6 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
     </div>
     <div class="koschei-cta reveal" style="--i:9">
       <a class="btn primary" id="koschei-dl" aria-disabled="true"><span class="dl-label">Coming soon</span></a>
-      <a class="koschei-follow" href="https://github.com/oy-ai/koschei" rel="noopener">Follow on GitHub</a>
     </div>
   </div>
 </section>
@@ -1220,10 +1122,11 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
     <div>
       <h2 id="lose-h" class="reveal">Where we lose</h2>
       <ul class="lose-list">
-        <li class="reveal" style="--i:0">Vulkan and CUDA comparisons against llama.cpp are not published yet.</li>
-        <li class="reveal" style="--i:1">Some models need <code>--numerics f32</code> on CUDA.</li>
-        <li class="reveal" style="--i:2">No Windows build yet.</li>
-        <li class="reveal" style="--i:3">v0.1. All numbers are from our own hardware.</li>
+        <li class="reveal" style="--i:0">On Vulkan konyok is slower than llama.cpp.</li>
+        <li class="reveal" style="--i:1">On CUDA most of the models we tried last did not load with the default settings. llama.cpp ran them.</li>
+        <li class="reveal">On a Mac, the small dense model Qwen3-4B ran slower than in llama.cpp (early December).</li>
+          <li class="reveal">Windows: it builds, but it has not run on a real Windows GPU.</li>
+        <li class="reveal" style="--i:3">It is early. All numbers are from our own hardware.</li>
       </ul>
     </div>
   </div>
@@ -1238,7 +1141,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       <details class="faq-item reveal">
         <summary>What is MDF?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Model Description Format. A model is a document: a graph of operations (embedding, norms, attention, MoE routing, output head) plus where each weight lives in the file. The engine reads the document and runs it. Adding a model or trying a variant of an architecture means editing a document, not writing a new forward pass. The format becomes public in v0.2.</p>
+          <p>Model Description Format. A model is a document: a graph of operations (embedding, norms, attention, MoE routing, output head) plus where each weight lives in the file. The engine reads the document and runs it. Adding a model or trying a variant of an architecture means editing a document, not writing a new forward pass. The format may still change.</p>
           <div class="faq-mini"><svg viewBox="0 0 300 90" aria-hidden="true" focusable="false"><g class="draw" fill="none" stroke="url(#gA)" stroke-width="2.2" stroke-linecap="round">
             <rect pathLength="1" x="8" y="15" width="62" height="60" rx="8"/>
             <path pathLength="1" style="--td:.2s" d="M18 30 h42 M18 42 h30 M18 54 h38"/>
@@ -1257,7 +1160,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       <details class="faq-item reveal">
         <summary>If the model is just a document, why isn't it slower?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Because the engine doesn't run the graph node by node. It recognises known patterns (for example "norm, RoPE, write to the KV cache") and replaces each with one fused GPU kernel. For our models the document-driven path launches exactly as many kernels per token as our hand-written reference, and produces the same bits.</p>
+          <p>Because the engine doesn't run the graph node by node. It recognises known patterns (for example "norm, RoPE, write to the KV cache") and replaces each with one fused GPU kernel.</p>
           <div class="faq-mini"><svg viewBox="0 0 300 90" aria-hidden="true" focusable="false"><g class="draw" fill="none" stroke="url(#gA)" stroke-width="2.2" stroke-linecap="round">
             <rect pathLength="1" x="10" y="25" width="52" height="40" rx="9"/>
             <rect pathLength="1" style="--td:.15s" x="80" y="25" width="52" height="40" rx="9"/>
@@ -1270,22 +1173,22 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       </details>
 
       <details class="faq-item reveal">
-        <summary>Where does the speedup over llama.cpp come from?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <summary>What do you do for speed?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
           <ul>
             <li>Fused kernels: fewer GPU launches and fewer round trips through memory per token.</li>
-            <li>Kernels tuned per device and per weight format, including 2-bit and ternary formats.</li>
+            <li>Kernels for each weight format, including 2-bit formats.</li>
             <li>Tiled flash attention for prompt processing.</li>
-            <li>Multi-token prediction where the model supports it.</li>
+            <li>Drafts from a multi-token prediction head: experimental and off by default.</li>
           </ul>
-          <p>None of this is a trick on the benchmark: the commands are on this page, run them on your machine.</p>
+          <p>How this compares with llama.cpp we will show with new measurements of both engines.</p>
         </div>
       </details>
 
       <details class="faq-item reveal">
         <summary>Is the output the same as other engines?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Close, not identical: different kernels round differently. Inside konyok, exact mode gives the same bits on every run, and every build is checked against stored reference outputs.</p>
+          <p>Close, not identical: different kernels round differently. In the default fast mode an answer can also depend on how many requests run at the same time, from 24 on. In exact mode it does not, except for Bonsai with more than 8 requests at once. Prompts are rounded in both modes.</p>
           <div class="faq-mini"><svg viewBox="0 0 300 90" aria-hidden="true" focusable="false"><g class="draw" fill="none" stroke="url(#gA)" stroke-width="2.2" stroke-linecap="round">
             <rect pathLength="1" x="14" y="18" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.1s" x="38" y="18" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.2s" x="62" y="18" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.3s" x="86" y="18" width="16" height="16" rx="4"/>
             <rect pathLength="1" style="--td:.45s" x="14" y="56" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.55s" x="38" y="56" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.65s" x="62" y="56" width="16" height="16" rx="4"/><rect pathLength="1" style="--td:.75s" x="86" y="56" width="16" height="16" rx="4"/>
@@ -1298,14 +1201,14 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       <details class="faq-item reveal">
         <summary>Can I train or fine-tune with it?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>No, konyok runs models; it doesn't train them. It is built to check what training did: run the base and the tuned model in exact mode and compare them token by token.</p>
+          <p>LoRA fine-tuning, yes: it writes PEFT-compatible adapters, and a request can select one.</p>
         </div>
       </details>
 
       <details class="faq-item reveal">
         <summary>Which hardware?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>Apple Silicon Macs (Metal), Linux with NVIDIA (CUDA), Linux with AMD, Intel or NVIDIA (Vulkan). Windows later.</p>
+          <p>Supported today: Macs with Apple silicon, through Metal. We develop and measure on an M5 Ultra. CUDA, Vulkan and Windows are in progress.</p>
           <div class="faq-mini"><svg viewBox="0 0 300 90" aria-hidden="true" focusable="false"><g class="draw" fill="none" stroke="url(#gA)" stroke-width="2.2" stroke-linecap="round">
             <g color="#818cf8"><rect pathLength="1" x="20" y="22" width="46" height="46" rx="10"/><path pathLength="1" style="--td:.2s" d="M32 22 V12 M43 22 V12 M54 22 V12 M32 68 V78 M43 68 V78 M54 68 V78"/></g>
             <g color="#2dd4bf"><rect pathLength="1" style="--td:.35s" x="127" y="22" width="46" height="46" rx="10"/><path pathLength="1" style="--td:.55s" d="M139 22 V12 M150 22 V12 M161 22 V12 M139 68 V78 M150 68 V78 M161 68 V78"/></g>
@@ -1317,28 +1220,28 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       <details class="faq-item reveal">
         <summary>Which models?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>v0.1:</p>
-          <ul>
-            <li>Backends: Metal, CUDA, Vulkan</li>
-            <li>OpenAI-compatible API</li>
-            <li>Quantization formats: PQ2_0, Q2_0, Q4_K</li>
-            <li>MTP draft</li>
-          </ul>
+          <p>On Metal:</p>
+            <ul>
+              <li>Run with real weights shortly before the release: Qwen4-35B-A3B.</li>
+              <li>Tested automatically on tiny made-up models only: Qwen3, the dense hybrids (Bonsai 2 among them), Qwen3.6, Gemma 4 and Dory 1.0.</li>
+              <li>Experimental: DeepSeek-V4.1 and Hy4.</li>
+              <li>Files: GGUF and safetensors.</li>
+            </ul>
         </div>
       </details>
 
       <details class="faq-item reveal">
         <summary>Is the source available?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>v0.1 ships binaries; the source follows. License: Apache-2.0.</p>
+          <p>Not yet: the source release is coming soon, under Apache-2.0. There are no ready-made binaries.</p>
         </div>
       </details>
 
       <details class="faq-item reveal">
         <summary>Why does this exist?<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8 l5 5 5 -5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="faq-body">
-          <p>It started as a home lab. One Mac Studio runs a family's assistant: chat, voice, search, home automation, all local, nothing sent to the cloud. llama.cpp was the baseline, and on the models we use every day it left a lot of speed on the table. So we built our own engine, measured against it on every change, and kept going until it won on every model we serve.</p>
-          <p>The longer goal is one engine on every device a family owns: the Mac, a Linux box with a gaming GPU, a NAS, eventually a cheap Android phone. That's why the kernels are written once and compiled for Metal, CUDA and Vulkan instead of per backend, and why models are documents: a new architecture shouldn't need a new engine.</p>
+          <p>It started as a home lab. One Mac Studio runs a family's assistant: chat, voice, search, home automation, all local, nothing sent to the cloud. llama.cpp was the baseline. We wanted to see how much faster these models can run on this machine, so we started our own engine.</p>
+          <p>The longer goal is one engine on every device a family owns: the Mac, a Linux box with a gaming GPU, a NAS, eventually a cheap Android phone. That's why we want kernels that are written once and compiled for every backend, and why models are documents: a new architecture shouldn't need a new engine.</p>
         </div>
       </details>
 
@@ -1379,7 +1282,7 @@ llama-bench  -m model.gguf -p 512 -n 128 -r 3 -fa 1</code></pre>
       </svg>
     </div>
     <div class="foot-meta">
-      <span>konyok by oy-ai · Apache-2.0 · <a href="https://github.com/oy-ai/konyok/releases" rel="noopener">Releases</a> · <a href=".well-known/security.txt">security.txt</a></span>
+      <span>konyok by oy-ai · Apache-2.0 · Releases: coming soon · <a href=".well-known/security.txt">security.txt</a></span>
     </div>
   </div>
 </footer>

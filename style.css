@@ -153,7 +153,7 @@ body.hidden *, section.asleep *, header.asleep * { animation-play-state: paused 
 .brand:hover .mark { animation: hop .5s cubic-bezier(.3, 1.8, .4, 1); }
 @keyframes hop { 30% { transform: translateY(-5px) rotate(-3deg); } 60% { transform: translateY(1px); } }
 .top nav { margin-left: auto; display: flex; gap: 4px; }
-.top nav a {
+.top nav a, .top nav .soon {
   text-decoration: none; color: var(--fg-dim); font-size: 14px; font-weight: 600;
   padding: 7px 12px; border-radius: 10px;
 }
@@ -747,7 +747,7 @@ footer {
   .hero-art { display: none; }
   .hero { display: block; min-height: 0; }
   .top .wrap { gap: 10px; }
-  .top nav a { padding: 7px 9px; }
+  .top nav a, .top nav .soon { padding: 7px 9px; }
   .hero-inner { max-width: none; }
   .pcard { grid-template-columns: 88px 1fr; }
   .pcard .pic { width: 88px; }
@@ -758,7 +758,7 @@ footer {
 @media (max-width: 520px) {
   .top .wrap { height: auto; min-height: 60px; flex-wrap: wrap; row-gap: 2px; padding-block: 8px; }
   .top nav { order: 2; width: 100%; margin-left: 0; gap: 2px; justify-content: space-between; }
-  .top nav a { padding: 8px 10px; font-size: 13.5px; }
+  .top nav a, .top nav .soon { padding: 8px 10px; font-size: 13.5px; }
   .theme-toggle { margin-left: auto; }
 }
 
@@ -793,3 +793,5 @@ footer {
   padding: 3px 10px; cursor: pointer;
 }
 .os-pick button[aria-pressed="true"] { color: var(--fg); border-color: rgba(148,163,255,.35); }
+.top nav .soon { align-self: center; opacity: .75; white-space: nowrap; }
+.release-note { margin: 18px 0 10px; }
