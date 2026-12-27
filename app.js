@@ -230,32 +230,6 @@
     $$("[data-count]").forEach(function (el) { countIO.observe(el); });
   }
 
-  /* ---------- koschei download: pick the asset for the visitor's OS ---------- */
-  (function () {
-    var KOSCHEI_RELEASED = false;
-    if (!KOSCHEI_RELEASED) return;
-    var btn = document.getElementById("koschei-dl");
-    if (!btn) return;
-    var base = "https://github.com/oy-ai/koschei/releases/latest/download/";
-    /* we ship one macOS build (arm64) and one Linux build; no Windows build yet */
-    var assets = { mac: "koschei-macos-arm64.dmg", linux: "koschei-linux.AppImage" };
-    var labels = { mac: "Download for macOS", linux: "Download for Linux" };
-    var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
-    var os = /win/i.test(ua) ? "win" : /mac/i.test(ua) ? "mac" : /linux|x11|cros/i.test(ua) ? "linux" : "";
-    var label = $(".dl-label", btn) || btn;
-    if (os === "win") {
-      label.textContent = "Coming soon";
-      btn.removeAttribute("href");
-      btn.setAttribute("aria-disabled", "true");
-      btn.setAttribute("tabindex", "0");
-      btn.style.cursor = "default";
-    } else if (assets[os]) {
-      btn.href = base + assets[os];
-      label.textContent = labels[os];
-    }
-    /* unknown OS: keep the default link to the releases page */
-  })();
-
   /* ---------- koschei screenshots carousel (no autoplay) ---------- */
   var shotsTrack = document.getElementById("shots-track");
   if (shotsTrack) {

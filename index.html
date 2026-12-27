@@ -115,7 +115,7 @@
 })();
 </script>
 <link rel="stylesheet" href="style.css?v=15">
-<script src="app.js?v=11" defer></script>
+<script src="app.js?v=12" defer></script>
 </head>
 <body data-audience="hobby">
 
@@ -1165,11 +1165,11 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
 <section id="koschei" aria-labelledby="koschei-h">
   <div class="wrap">
     <h2 id="koschei-h" class="reveal">Koschei</h2>
-    <p class="reveal muted" style="max-width:70ch;--i:1">A desktop chat app with konyok inside. It is not released yet.</p>
+    <p class="reveal muted" style="max-width:70ch;--i:1">A desktop chat app with konyok inside.</p>
     <ul class="lose-list">
       <li class="reveal" style="--i:2">Local: with the local model, your chats and their history stay on your machine.</li>
-      <li class="reveal" style="--i:3">Engine included: konyok will come inside the app.</li>
-      <li class="reveal" style="--i:4">Source code: will be on GitHub with the release.</li>
+      <li class="reveal" style="--i:3">Engine included: konyok comes inside the app.</li>
+      <li class="reveal" style="--i:4">Source code: on <a href="https://github.com/oy-ai/koschei" rel="noopener">GitHub</a>.</li>
     </ul>
     <div class="shots reveal" style="--i:5" role="region" aria-roledescription="carousel" aria-label="Koschei screenshots">
       <div class="shots-track" id="shots-track" tabindex="0" aria-label="Screenshots, scroll sideways or use the arrow keys">
@@ -1231,8 +1231,10 @@ llama-bench -m model.gguf -ngl 99 -fa 1 -ctk f16 -ctv f16 -b 2048 -ub 512 -p 512
       </div>
     </div>
     <div class="koschei-cta reveal" style="--i:9">
-      <a class="btn primary" id="koschei-dl" aria-disabled="true"><span class="dl-label">Coming soon</span></a>
+      <a class="btn primary" href="https://github.com/oy-ai/koschei/releases/latest/download/Koschei-macos-arm64.dmg" rel="noopener">Download for Mac</a>
+      <a class="btn ghost" href="https://github.com/oy-ai/koschei" rel="noopener">GitHub</a>
     </div>
+    <p class="cta-note">For Macs with Apple silicon, macOS 15 or later; tested on macOS 27.2. On first start the app offers to download a model: the smallest is 1.3 GB, for Macs with 8 GB of memory, the default one is 36.2 GB, for Macs with 64 GB.</p>
   </div>
 </section>
 

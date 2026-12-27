@@ -27,6 +27,7 @@ jobs:
           head -n 1 site/install.sh | grep -qx '#!/bin/sh'
           sh -n site/install.sh
           curl -fsSIL --retry 3 -o /dev/null https://github.com/oy-ai/konyok/releases/latest/download/konyok-macos-arm64.tar.gz
+      - run: curl -fsSIL --retry 3 -o /dev/null https://github.com/oy-ai/koschei/releases/latest/download/Koschei-macos-arm64.dmg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
