@@ -80,7 +80,14 @@
       var h = (location.hash || "").replace("#", "");
       if (order.indexOf(h) >= 0) activate(h);
     });
-    window.addEventListener("resize", function () { moveInd(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0]); });
+    var refit = function () { moveInd(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0]); };
+    window.addEventListener("resize", refit);
+    window.addEventListener("load", refit);
+    /* the first measurement can come before the styles or fonts are applied */
+    if (window.ResizeObserver) {
+      var tabRO = new ResizeObserver(refit);
+      tabs.forEach(function (t) { tabRO.observe(t, { box: "border-box" }); });
+    }
   }
 
   /* ---------- reveal on scroll + pause off-screen ---------- */
