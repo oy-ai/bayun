@@ -14,6 +14,7 @@
  "Qwen4-35B-A3B, M5 Ultra, {1} requests at once, llama.cpp 1.2.0, prompt time not counted.": "Qwen4-35B-A3B, M5 Ultra, {1} requêtes simultanées, llama.cpp 1.2.0, sans compter le temps du prompt.",
  "A local LLM engine in Rust, for Macs with Apple silicon.": "Un moteur LLM local en Rust, pour les Mac Apple silicon.",
  "Download for Mac": "Télécharger pour Mac",
+ "Other systems": "Autres systèmes",
  "For Macs with Apple silicon, macOS 15 or later; tested on macOS 27.2.": "Pour les Mac Apple silicon, macOS 15 ou plus récent ; testé sous macOS 27.2.",
  "Windows": "Windows",
  "Linux": "Linux",

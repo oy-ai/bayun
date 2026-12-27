@@ -31,6 +31,33 @@
     langs.addEventListener("keydown", function (e) { if (e.key === "Escape") { langs.open = false; $("summary", langs).focus(); } });
   }
 
+  /* ---------- the big download button follows the visitor's system; phones and unknown systems keep the release page ---------- */
+  var big = $(".hero .btn.primary"), more = $(".hero .more-dl");
+  var ua = navigator.userAgent;
+  var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var os = phone ? "" : /Windows/.test(ua) ? "Windows" : /Macintosh/.test(ua) ? "Mac" : /Linux/.test(ua) ? "Linux" : "";
+  if (os && big && more) {
+    var files = "https://github.com/oy-ai/konyok/releases/latest/download/konyok-";
+    var macFile = files + "macos-arm64.tar.gz";
+    var own = os === "Mac" ? null : $('a[href="' + files + (os === "Windows" ? "windows-x64.zip" : "linux-x64.tar.gz") + '"]', more);
+    if (os === "Mac") big.href = macFile;
+    if (own) {
+      var macNote = big.parentNode.nextElementSibling, ownNote = $(".cta-note", more);
+      big.href = own.href;
+      big.textContent = big.textContent.replace("Mac", os);
+      own.href = macFile;
+      own.textContent = "Mac";
+      own.parentNode.insertBefore(own, own.parentNode.firstChild);
+      if (os === "Linux") {
+        var nvidia = $('a[href$="cuda.tar.gz"]', more);
+        nvidia.removeAttribute("style");
+        big.after(nvidia);
+      }
+      macNote.replaceWith(ownNote);
+      more.appendChild(macNote);
+    }
+  }
+
   /* ---------- audience tabs ---------- */
   var tablist = $("[role=tablist]");
   if (tablist) {

@@ -427,6 +427,10 @@ body.hidden *, section.asleep *, header.asleep * { animation-play-state: paused 
 :root:lang(zh) .hook { letter-spacing: 0; }
 .hero .lead { margin: 0; font-size: clamp(16px, 1.8vw, 19px); color: var(--fg-dim); max-width: 34em; }
 .hero .install { margin: 26px 0 18px; max-width: 560px; }
+.more-dl { margin-top: 16px; }
+.more-dl summary { width: fit-content; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--fg-dim); }
+.more-dl summary:hover { color: var(--fg); }
+.more-dl .cta { margin-top: 14px; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
 /* hero graph animations */
